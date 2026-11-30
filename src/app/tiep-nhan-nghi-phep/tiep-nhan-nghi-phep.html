@@ -14,21 +14,13 @@
 
   <!-- Dashboard -->
   <div class="status-tabs">
-    <div
-      class="tab"
-      [class.active]="selectedStatus === 'PENDING'"
-      (click)="onChangeStatus('PENDING')"
-    >
+    <div class="tab" [class.active]="selectedStatus === 'PENDING'" (click)="onChangeStatus('PENDING')">
       <span class="title">Chờ tiếp nhận</span>
 
       <span class="count">{{ dataCount().countPending }}</span>
     </div>
 
-    <div
-      class="tab"
-      [class.active]="selectedStatus === 'RECEIVED'"
-      (click)="onChangeStatus('RECEIVED')"
-    >
+    <div class="tab" [class.active]="selectedStatus === 'RECEIVED'" (click)="onChangeStatus('RECEIVED')">
       <span class="title">Đã tiếp nhận</span>
 
       <span class="count"> {{ dataCount().countReceive }} </span>
@@ -85,11 +77,31 @@
             <nz-tag *ngIf="item.status == 'Đã tiếp nhận'" nzColor="green"> Đã tiếp nhận </nz-tag>
           </td>
           <td>
-            <button nz-button nzType="link">Chi tiết</button>
-            <button *ngIf="item.status == 'Đã phê duyệt'" (click)="handleTiepNhan(item.code)" nz-button nzType="primary" nzSize="small">Tiếp nhận</button>
+            <div style="display: flex; justify-content: center; align-items: center;">
+              <button nz-button nzType="link"><nz-icon nzType="info-circle" nzTheme="outline" />Chi tiết</button>
+              <button *ngIf="item.status == 'Đã tiếp nhận'" (click)="OpenComment(item)" nz-button nzDanger><nz-icon nzType="stop"nzTheme="outline"/>Hủy tiếp nhận</button>
+              <button *ngIf="item.status == 'Đã phê duyệt'" (click)="handleTiepNhan(item.code)" nz-button
+                nzType="primary" nzSize="small"><nz-icon nzType="check" nzTheme="outline" />Tiếp nhận</button>
+            </div>
           </td>
         </tr>
       </tbody>
     </nz-table>
   </div>
 </div>
+
+<nz-modal [(nzVisible)]="isShowModalReject" nzTitle="Hủy tiếp nhận đơn xin nghỉ phép" (nzOnCancel)="cancelHuyTiepNhan()"
+    (nzOnOk)="confirmHuyTiepNhan()">
+    <ng-container *nzModalContent>
+        <form nz-form [formGroup]="formReject" nzLayout="vertical">
+            <label>Lý do hủy tiếp nhận</label>
+            <nz-form-item>
+                <nz-form-control nzErrorTip="Nhập lý do hủy tiếp nhận !!!">
+                    <nz-textarea-count [nzMaxCharacterCount]="100">
+                        <textarea rows="4" formControlName="reasonReject" nz-input></textarea>
+                    </nz-textarea-count>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-container>
+</nz-modal>

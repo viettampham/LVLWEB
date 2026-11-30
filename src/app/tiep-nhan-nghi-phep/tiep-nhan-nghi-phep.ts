@@ -6,13 +6,17 @@ import { NzTagModule } from 'ng-zorro-antd/tag';
 import { CommonModule } from '@angular/common';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 import { Api } from '../services/api';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
+import { NzModalModule } from 'ng-zorro-antd/modal';
+
 
 @Component({
   imports: [
@@ -26,7 +30,10 @@ import { Router } from '@angular/router';
     NzInputModule,
     ReactiveFormsModule,
     NzAvatarModule,
-  ],
+    NzIconModule,
+    NzPopconfirmModule,
+    NzModalModule
+],
   selector: 'app-tiep-nhan-nghi-phep',
   styleUrl: './tiep-nhan-nghi-phep.scss',
   templateUrl: './tiep-nhan-nghi-phep.html',
@@ -40,8 +47,15 @@ export class TiepNhanNghiPhep implements OnInit {
   pageSize = signal(10);
   totalRecords = signal(0);
   CurentUser: any;
+  isShowModalReject = signal(false);
+  tagetLeave: any;
+  formReject: FormGroup;
 
-  constructor(private api: Api, private message: NzMessageService, private authService: AuthService, private router: Router) {}
+  constructor(private api: Api, private message: NzMessageService, private authService: AuthService, private router: Router, private fb: FormBuilder) {
+    this.formReject = this.fb.group({
+      reasonReject: ["", [Validators.required]]
+    })
+  }
   
   async ngOnInit(): Promise<void> {
     const user = this.authService.getCurrentUser();
@@ -132,5 +146,36 @@ export class TiepNhanNghiPhep implements OnInit {
         this.message.create('error',err.message);
       }
     })
+  }
+
+  OpenComment(leave: any){
+    this.isShowModalReject.set(true);
+    this.tagetLeave = leave;
+  }
+
+  confirmHuyTiepNhan(){
+    console.log(this.tagetLeave);
+    var req = {
+      idLeave: this.tagetLeave.id,
+      codeAction: this.CurentUser.CodeUser,
+      comment: this.formReject.controls["reasonReject"].value
+    }
+
+    this.api.CancleLeaveRequest(req).subscribe({
+      next:(res)=>{
+        this.message.create(res.status.toLowerCase(), res.message);
+        if(res.status == "SUCCESS"){
+          this.isShowModalReject.set(false);
+          this.loadData();
+        }
+      }, error: (err)=>{
+        this.message.create('error',"Lỗi " + err.message);
+      }
+    })
+  }
+
+  cancelHuyTiepNhan(){
+    this.tagetLeave = "";
+    this.isShowModalReject.set(false);
   }
 }

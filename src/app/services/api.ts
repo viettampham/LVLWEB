@@ -184,56 +184,73 @@ export class Api {
     return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/manager-reject-leave`, req);
   }
 
-  ApproveLeave = (req:any)=>{
+  ApproveLeave = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/approve-leave`, req);
   }
 
-  ReportLeaveDashboard=(req: any)=>{
+  ReportLeaveDashboard = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/report-leave`, req);
   }
 
-  GetInfoLeaveUser=(code: string)=>{
+  GetInfoLeaveUser = (code: string) => {
     return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/get-infor-leave-user?code=${code}`);
   }
 
-  RegisAccount=(req:any)=>{
+  RegisAccount = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/add-user`, req);
   }
 
-  ChangePassword=(req: any)=>{
-     return this.httpClient.post<any>(`${environment.api_domain}/api/User/change-password`, req);
+  ChangePassword = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/change-password`, req);
   }
 
-  ChangePasswordByAdmin=(req: any)=>{
-     return this.httpClient.post<any>(`${environment.api_domain}/api/User/change-password-by-admin`, req);
+  ChangePasswordByAdmin = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/change-password-by-admin`, req);
   }
 
-  GetCountMenuTiepNhan=()=>{
-     return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/get-count-menu-tiep-nhan`);
+  GetCountMenuTiepNhan = () => {
+    return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/get-count-menu-tiep-nhan`);
   }
 
-  GetListTiepNhan=(req:any)=>{
+  GetListTiepNhan = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/get-list-tiep-nhan`, req);
   }
 
-  TiepNhanDon=(req:any)=>{
+  TiepNhanDon = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/tiep-nhan-don`, req);
   }
 
-  GetmanagerDirect=(req:any)=>{
+  GetmanagerDirect = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-manager-direct`, req);
+  }
+
+  GetAssigneDepart=(codeuser: string)=>{
+    return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/get-assignee-depart?codeuser=${codeuser}`);
   }
 
 
   ExportReportLeave(req: any) {
-  return this.httpClient.post(
-    `${environment.api_domain}/api/LeaveRequest/export-report-leave`,
-    req,
-    {
-      responseType: 'blob'
-    }
-  );
-  
-}
+    return this.httpClient.post(
+      `${environment.api_domain}/api/LeaveRequest/export-report-leave`,
+      req,
+      {
+        responseType: 'blob'
+      }
+    );
+  }
+
+  ExportDocLeaveRequets(codeleave: string) {
+    return this.httpClient.get(
+      `${environment.api_domain}/api/LeaveRequest/export-word/${codeleave}`,
+      {
+        responseType: 'blob'
+      }
+    );
+  }
+
+  CancleLeaveRequest=(req:any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/cancle-leaver-request`, req);
+  }
+
 
 }

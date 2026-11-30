@@ -139,8 +139,28 @@ export class Listleave implements OnInit {
     this.isVisible.set(false);
   }
 
-  handlePrint(){
-    
+  handleExport() {
+    this.api
+      .ExportDocLeaveRequets(this.itemLeave().code)
+      .subscribe({
+        next: (blob: Blob) => {
+
+          const url = window.URL.createObjectURL(blob);
+
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `DonNghiPhep_${this.itemLeave().code}.docx`;
+
+          document.body.appendChild(a);
+          a.click();
+
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
+        },
+        error: (err) => {
+          console.error(err);
+        }
+      });
   }
 
   PhatHanhDon(code: string) {

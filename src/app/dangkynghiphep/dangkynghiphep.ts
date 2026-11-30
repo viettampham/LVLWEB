@@ -44,6 +44,7 @@ export class Dangkynghiphep implements OnInit {
   currentStep = signal(0);
   isLoading = signal(true);
   ListPendingAsignee = signal<any[]>([]);
+  ListAssignee = signal<any[]>([]);
   isMobile = window.innerWidth < 576;
 
   constructor(private authService: AuthService,
@@ -60,6 +61,7 @@ export class Dangkynghiphep implements OnInit {
       totalDay: [0, Validators.required],
       reason: ['', Validators.required],
       pendingAsignee: ['', Validators.required],
+      assigneeCode: [''],
     })
     this.FormLeave = this.fb.group({
       leaveType: ['', Validators.required],
@@ -109,6 +111,7 @@ export class Dangkynghiphep implements OnInit {
       this.onShiftChange(value);
     });
     this.GetInforLeaveUser();
+    this.GetAsignee();
     this.GetpendingAsignee();
   }
 
@@ -252,7 +255,8 @@ export class Dangkynghiphep implements OnInit {
         totalDay: this.FormRegisLeave.get('totalDay')?.value,
         reason: this.FormRegisLeave.get('reason')?.value,
         status: index === 0 ? "Đăng ký số" : "Phát hành",
-        pendingAsigneeCode: this.FormRegisLeave.get('pendingAsignee')?.value
+        pendingAsigneeCode: this.FormRegisLeave.get('pendingAsignee')?.value,
+        assigneeCode: this.FormRegisLeave.get('assigneeCode')?.value
       }
       this.api.RegisLeave(request).pipe(finalize(() => {
         this.loadings.update(loadings =>
@@ -332,6 +336,16 @@ export class Dangkynghiphep implements OnInit {
     this.api.GetpendingAsignee(this.CurrentUser.CodeUser).subscribe({
       next:(res)=>{
         this.ListPendingAsignee.set(res.listData);
+      }, error: (err)=>{
+        this.message.create("error", err.message);
+      }
+    })
+  }
+
+  GetAsignee(){
+    this.api.GetAssigneDepart(this.CurrentUser.CodeUser).subscribe({
+      next:(res)=>{
+        this.ListAssignee.set(res.listData);
       }, error: (err)=>{
         this.message.create("error", err.message);
       }

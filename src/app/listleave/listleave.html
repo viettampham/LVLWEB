@@ -79,7 +79,7 @@
 <nz-modal [(nzVisible)]="isVisible" nzWidth="" nzTitle="CHI TIẾT ĐƠN XIN NGHỈ PHÉP" (nzOnCancel)="handleCancel()"
     [nzMaskClosable]="false" [nzStyle]="{ top: '0px' }" [nzFooter]="modalFooter">
     <ng-template #modalFooter>
-        <button nz-button style="background-color: #1bb8ff;color: white;" (click)="handlePrint()">
+        <button nz-button style="background-color: #1bb8ff;color: white;" (click)="handleExport()">
             <nz-icon nzType="file-text" nzTheme="outline" />
             Xuất phiếu
         </button>
@@ -180,6 +180,12 @@
                             <label>Tổng số ngày</label>
                             <p class="total-day">
                                 {{ itemLeave().totalDays }} ngày
+                            </p>
+                        </div>
+                        <div>
+                            <label>Người bàn giao công việc</label>
+                            <p class="">
+                                {{ itemLeave().assignee }}
                             </p>
                         </div>
                     </div>
