@@ -185,3 +185,59 @@
   color: #8c8c8c;
   font-size: 12px;
 }
+
+.leave-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.leave-header h2 {
+  margin: 0;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.leave-date {
+  color: #8c8c8c;
+  margin-top: 4px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.detail-grid label {
+  display: block;
+  margin-bottom: 6px;
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.detail-grid p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.total-day {
+  color: #1677ff;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+.reason-box {
+  min-height: 80px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}

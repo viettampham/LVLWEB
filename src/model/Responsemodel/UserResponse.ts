@@ -26,6 +26,8 @@ export class UserResponse {
   phongBan: string;
   directManagerName: string;
   directManagerCode: string;
+  cccdAddress: string;
+  cccdDate: string;
 
   constructor(
     id: number,
@@ -52,7 +54,9 @@ export class UserResponse {
     cccd: string,
     phongBan: string,
     directManagerName: string,
-    directManagerCode: string
+    directManagerCode: string,
+    cccdAddress: string,
+    cccdDate: string
   ) {
     this.id = id;
     this.codeUser = codeUser;
@@ -78,6 +82,8 @@ export class UserResponse {
     this.cccd = cccd;
     this.phongBan = phongBan,
     this.directManagerName = directManagerName,
-    this.directManagerCode = directManagerCode
+    this.directManagerCode = directManagerCode,
+    this.cccdAddress = cccdAddress,
+    this.cccdDate = cccdDate
   }
 }

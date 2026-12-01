@@ -45,7 +45,8 @@
       </form>
     </div>
   </div>
-  <button (click)="OpenModalAddUser()" nz-button nzType="primary"><nz-icon nzType="user-add" nzTheme="outline" />Thêm mới</button>
+  <button (click)="OpenModalAddUser()" nz-button nzType="primary"><nz-icon nzType="user-add" nzTheme="outline" />Thêm
+    mới</button>
 </div>
 
 
@@ -111,7 +112,7 @@
 <ng-template #totalTemplate let-total>
   Tổng số: {{ total }} bản ghi
 </ng-template>
-<nz-modal [(nzVisible)]="isVisible" nzWidth="650px" [nzMaskClosable]="true" [nzStyle]="{ top: '20px' }"
+<nz-modal [(nzVisible)]="isVisible" nzWidth="860px" [nzMaskClosable]="true" [nzStyle]="{ top: '20px' }"
   (nzOnCancel)="handleCancel()" [nzFooter]="modalFooter">
 
   <ng-container *nzModalTitle>
@@ -139,7 +140,7 @@
 
         <div nz-row [nzGutter]="16">
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label [nzRequired]="true">
                 Họ tên
@@ -150,7 +151,7 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label [nzRequired]="true">
                 Tên đăng nhập
@@ -161,7 +162,7 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label>Email</nz-form-label>
               <nz-form-control nzErrorTip="Email không hợp lệ">
@@ -170,16 +171,16 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label>Số điện thoại</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="Nhập số điện thoại">
                 <input nz-input formControlName="phoneNumber" placeholder="Nhập số điện thoại" />
               </nz-form-control>
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label>Ngày sinh</nz-form-label>
               <nz-form-control nzErrorTip="Ngày sinh không hợp lệ">
@@ -188,7 +189,7 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label>Giới tính</nz-form-label>
               <nz-form-control>
@@ -201,14 +202,33 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="24" class="mt-3">
+          <div nz-col nzSpan="8" class="mt-3">
             <nz-form-item>
               <nz-form-label>Căn cước công dân</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="Căn cước không hợp lệ">
                 <input nz-input rows="3" formControlName="cccd" placeholder="Nhập cccd">
               </nz-form-control>
             </nz-form-item>
           </div>
+
+          <div nz-col nzSpan="8" class="mt-3">
+            <nz-form-item>
+              <nz-form-label>Ngày cấp</nz-form-label>
+              <nz-form-control nzErrorTip="Ngày cấp không hợp lệ">
+                <nz-date-picker style="width: 100%;" nzFormat="dd/MM/yyyy" formControlName="cccdDate" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div nz-col nzSpan="8" class="mt-3">
+            <nz-form-item>
+              <nz-form-label>Nơi cấp</nz-form-label>
+              <nz-form-control nzErrorTip="Nơi cấp không hợp lệ">
+                <input nz-input rows="3" formControlName="cccdAddress" placeholder="Nhập cccd">
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
 
           <div nz-col nzSpan="24" class="mt-3">
             <nz-form-item>
@@ -233,7 +253,7 @@
           <div nz-col nzSpan="12">
             <nz-form-item>
               <nz-form-label>Phòng ban</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="Chọn phòng ban">
                 <nz-select (nzOpenChange)="onOpenChangePhongBanFormEdit($event)" formControlName="phongBan">
                   <nz-option nzValue="" nzLabel="--Chọn phòng ban" />
                   <nz-option *ngFor="let item of lstPhongBan()" nzValue="{{item.departmentName}}"
@@ -274,13 +294,13 @@
   </ng-container>
 </nz-modal>
 
-<nz-modal [(nzVisible)]="isShowModalAddUser" nzWidth="650px" [nzMaskClosable]="true" [nzStyle]="{ top: '20px' }"
+<nz-modal [(nzVisible)]="isShowModalAddUser" nzWidth="860px" [nzMaskClosable]="true" [nzStyle]="{ top: '20px' }"
   (nzOnCancel)="handleCancelAddUser()" [nzFooter]="modalFooterAdd">
 
   <ng-container *nzModalTitle>
     <div class="modal-header-custom">
       <span nz-icon nzType="user" nzTheme="outline"></span>
-      <span>Thêm mới nhân viên</span>
+      <span>Thêm nhân viên mới</span>
     </div>
   </ng-container>
 
@@ -299,7 +319,7 @@
     <div class="user-info-card">
       <form nz-form [formGroup]="AddForm" nzLayout="vertical">
         <div nz-row [nzGutter]="16">
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label [nzRequired]="true">
                 Họ tên
@@ -310,7 +330,7 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
             <nz-form-item>
               <nz-form-label [nzRequired]="true">
                 Tên đăng nhập
@@ -321,7 +341,16 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="8">
+            <nz-form-item>
+              <nz-form-label>Thiết lập mật khẩu</nz-form-label>
+              <nz-form-control nzErrorTip="Mật khẩu không hợp lệ">
+                <input nz-input rows="3" formControlName="password" placeholder="Nhập mật khẩu">
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div nz-col nzSpan="6">
             <nz-form-item>
               <nz-form-label>Email</nz-form-label>
               <nz-form-control nzErrorTip="Email không hợp lệ">
@@ -330,16 +359,16 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="6">
             <nz-form-item>
               <nz-form-label>Số điện thoại</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="SĐT không hợp lệ">
                 <input nz-input formControlName="phoneNumber" placeholder="Nhập số điện thoại" />
               </nz-form-control>
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="6">
             <nz-form-item>
               <nz-form-label>Ngày sinh</nz-form-label>
               <nz-form-control nzErrorTip="Ngày sinh không hợp lệ">
@@ -348,10 +377,10 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12">
+          <div nz-col nzSpan="6">
             <nz-form-item>
               <nz-form-label>Giới tính</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="Giới tính không hợp lệ">
                 <nz-select formControlName="gender">
                   <nz-option nzValue="" nzLabel="--Chọn giới tính" />
                   <nz-option nzValue="Nam" nzLabel="Nam" />
@@ -361,20 +390,31 @@
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12" class="mt-3">
+
+
+          <div nz-col nzSpan="8" class="mt-3">
             <nz-form-item>
-              <nz-form-label>Căn cước công dân</nz-form-label>
-              <nz-form-control>
+              <nz-form-label>Số CCCD</nz-form-label>
+              <nz-form-control nzErrorTip="Căn cước không hợp lệ">
                 <input nz-input rows="3" formControlName="cccd" placeholder="Nhập cccd">
               </nz-form-control>
             </nz-form-item>
           </div>
 
-          <div nz-col nzSpan="12" class="mt-3">
+          <div nz-col nzSpan="8" class="mt-3">
             <nz-form-item>
-              <nz-form-label>Thiết lập mật khẩu</nz-form-label>
-              <nz-form-control>
-                <input nz-input rows="3" formControlName="password" placeholder="Nhập mật khẩu">
+              <nz-form-label>Ngày cấp</nz-form-label>
+              <nz-form-control nzErrorTip="Ngày cấp không hợp lệ">
+                <nz-date-picker style="width: 100%;" nzFormat="dd/MM/yyyy" formControlName="cccdDate" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div nz-col nzSpan="8" class="mt-3">
+            <nz-form-item>
+              <nz-form-label>Nơi cấp</nz-form-label>
+              <nz-form-control nzErrorTip="Nơi cấp không hợp lệ">
+                <input nz-input rows="3" formControlName="cccdAddress" placeholder="Nhập cccd">
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -382,7 +422,7 @@
           <div nz-col nzSpan="24" class="mt-3">
             <nz-form-item>
               <nz-form-label>Địa chỉ</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="Địa chỉ không hợp lệ">
                 <textarea nz-input rows="3" formControlName="address" placeholder="Nhập địa chỉ">
                 </textarea>
               </nz-form-control>
@@ -402,7 +442,7 @@
           <div nz-col nzSpan="12">
             <nz-form-item>
               <nz-form-label>Phòng ban</nz-form-label>
-              <nz-form-control>
+              <nz-form-control nzErrorTip="Chọn phòng ban">
                 <nz-select (nzOpenChange)="onOpenChangePhongBan($event)" formControlName="phongBan">
                   <nz-option nzValue="" nzLabel="--Chọn phòng ban" />
                   <nz-option *ngFor="let item of lstPhongBan()" nzValue="{{item.departmentName}}"
@@ -430,12 +470,8 @@
   </ng-container>
 </nz-modal>
 
-<nz-modal
-  [(nzVisible)]="isShowModalChangePassword"
-  nzTitle="Đổi mật khẩu"
-  (nzOnCancel)="handleCancelChangePassword()"
-  (nzOnOk)="handleOkChangePassword()"
->
+<nz-modal [(nzVisible)]="isShowModalChangePassword" nzTitle="Đổi mật khẩu" (nzOnCancel)="handleCancelChangePassword()"
+  (nzOnOk)="handleOkChangePassword()">
   <ng-container *nzModalContent>
     <form nz-form nzLayout="inline" [formGroup]="formChangePassword" (ngSubmit)="handleOkChangePassword()">
       <nz-form-item style="width: 100%;margin-bottom: 12px;">

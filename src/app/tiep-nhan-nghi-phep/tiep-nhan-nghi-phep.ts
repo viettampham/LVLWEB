@@ -16,7 +16,12 @@ import { Router } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzModalModule } from 'ng-zorro-antd/modal';
-
+import { NzSkeletonModule } from 'ng-zorro-antd/skeleton';
+import { NzCardModule } from 'ng-zorro-antd/card';
+import { NzStepsModule } from 'ng-zorro-antd/steps';
+import { NzTimelineComponent, NzTimelineItemComponent } from 'ng-zorro-antd/timeline';
+import { finalize } from 'rxjs';
+import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 
 @Component({
   imports: [
@@ -32,8 +37,14 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
     NzAvatarModule,
     NzIconModule,
     NzPopconfirmModule,
-    NzModalModule
-],
+    NzModalModule,
+    NzSkeletonModule,
+    NzCardModule,
+    NzStepsModule,
+    NzTimelineComponent,
+    NzTimelineItemComponent,
+    NzPaginationModule
+  ],
   selector: 'app-tiep-nhan-nghi-phep',
   styleUrl: './tiep-nhan-nghi-phep.scss',
   templateUrl: './tiep-nhan-nghi-phep.html',
@@ -50,13 +61,17 @@ export class TiepNhanNghiPhep implements OnInit {
   isShowModalReject = signal(false);
   tagetLeave: any;
   formReject: FormGroup;
+  isVisible = signal(false);
+  itemLeave = signal<any>(null);
+  isLoading = signal(true);
+  isMobile = window.innerWidth < 576;
 
   constructor(private api: Api, private message: NzMessageService, private authService: AuthService, private router: Router, private fb: FormBuilder) {
     this.formReject = this.fb.group({
       reasonReject: ["", [Validators.required]]
     })
   }
-  
+
   async ngOnInit(): Promise<void> {
     const user = this.authService.getCurrentUser();
     if (user) {
@@ -88,7 +103,7 @@ export class TiepNhanNghiPhep implements OnInit {
     })
   }
 
-  loadData(){
+  loadData() {
     var req = {
       pageIndex: this.pageIndex(),
       pageSize: this.pageSize(),
@@ -98,7 +113,8 @@ export class TiepNhanNghiPhep implements OnInit {
       next: (res) => {
         if (res.status == 'SUCCESS') {
           this.listData.set(res.data.data);
-          this.totalRecords.set(res.totalRecords);
+          this.totalRecords.set(res.data.totalRecords);
+          console.log(this.totalRecords());
         } else {
           this.listData.set([]);
           this.totalRecords.set(0);
@@ -114,7 +130,7 @@ export class TiepNhanNghiPhep implements OnInit {
   }
 
   ConvertDate(dateTimeString: string) {
-    if(dateTimeString == "" || dateTimeString == null){
+    if (dateTimeString == "" || dateTimeString == null) {
       return "Chờ phân công";
     }
 
@@ -128,32 +144,32 @@ export class TiepNhanNghiPhep implements OnInit {
     return result;
   }
 
-  handleTiepNhan(codeLeave: string){
+  handleTiepNhan(codeLeave: string) {
     var req = {
       codeLeave: codeLeave,
       codeUserTiepNhan: this.CurentUser.CodeUser
     }
     this.api.TiepNhanDon(req).subscribe({
-      next: (res)=>{
-        if(res.status == "SUCCESS"){
+      next: (res) => {
+        if (res.status == "SUCCESS") {
           this.message.create('success', res.message);
           this.LoadCountMenuTiepNhan();
           this.loadData();
-        }else{
+        } else {
           this.message.create(res.status.toLowerCase(), res.message);
         }
-      }, error: (err)=>{
-        this.message.create('error',err.message);
+      }, error: (err) => {
+        this.message.create('error', err.message);
       }
     })
   }
 
-  OpenComment(leave: any){
+  OpenComment(leave: any) {
     this.isShowModalReject.set(true);
     this.tagetLeave = leave;
   }
 
-  confirmHuyTiepNhan(){
+  confirmHuyTiepNhan() {
     console.log(this.tagetLeave);
     var req = {
       idLeave: this.tagetLeave.id,
@@ -162,20 +178,46 @@ export class TiepNhanNghiPhep implements OnInit {
     }
 
     this.api.CancleLeaveRequest(req).subscribe({
-      next:(res)=>{
+      next: (res) => {
         this.message.create(res.status.toLowerCase(), res.message);
-        if(res.status == "SUCCESS"){
+        if (res.status == "SUCCESS") {
           this.isShowModalReject.set(false);
+          this.LoadCountMenuTiepNhan();
           this.loadData();
         }
-      }, error: (err)=>{
-        this.message.create('error',"Lỗi " + err.message);
+      }, error: (err) => {
+        this.message.create('error', "Lỗi " + err.message);
       }
     })
   }
 
-  cancelHuyTiepNhan(){
+  cancelHuyTiepNhan() {
     this.tagetLeave = "";
     this.isShowModalReject.set(false);
+  }
+
+  handleCancel() {
+    this.isVisible.set(false);
+  }
+
+  ViewDetail(code: string) {
+    this.isLoading.set(true)
+    this.api.GetLeaveItem(code).pipe(finalize(() => this.isLoading.set(false))).subscribe({
+      next: (res) => {
+        this.itemLeave.set(res.data);
+        this.isVisible.set(true);
+      }, error: (err) => {
+        this.message.create("error", "Lỗi " + err.message);
+      }
+    })
+  }
+  ChangePageIndex(pageIndex: number) {
+    this.pageIndex.set(pageIndex);
+    this.loadData();
+  }
+
+  ChangePageSize(pageSize: number) {
+    this.pageSize.set(pageSize);
+    this.loadData();
   }
 }

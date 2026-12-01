@@ -116,6 +116,8 @@ export class Quanlynhanvien implements OnInit {
       phongBan: ['', [Validators.required]],
       trangThai: ['', [Validators.required]],
       directManagerCode: [''],
+      cccdDate: ['',[Validators.required]],
+      cccdAddress: ['',[Validators.required]],
     });
 
     this.AddForm = this.formBuilder.group({
@@ -132,6 +134,8 @@ export class Quanlynhanvien implements OnInit {
       phongBan: ['', [Validators.required]],
       password: ['', [Validators.required]],
       directManagerCode: [''],
+      cccdDate: ['',[Validators.required]],
+      cccdAddress: ['',[Validators.required]],
     });
     this.SearchUser();
     this.GetDSRole();
@@ -268,7 +272,9 @@ export class Quanlynhanvien implements OnInit {
       cccd: data.cccd,
       roleLevel: data.roleLevel,
       phongBan: data.phongBan,
-      trangThai: data.status
+      trangThai: data.status,
+      cccdAddress: data.cccdAddress,
+      cccdDate: data.cccdDate,
     });
     var req = {
       phongBan: this.UpdateForm.controls["phongBan"].value,
@@ -312,6 +318,8 @@ export class Quanlynhanvien implements OnInit {
           .toISOString()
           .split('T')[0]
       );
+
+      console.log(this.UpdateForm.value);
 
       this.api.UpdateUser(this.UpdateForm.value).subscribe(res => {
         if (res.status == "SUCCESS") {
@@ -365,6 +373,17 @@ export class Quanlynhanvien implements OnInit {
   }
 
   handleAddUser() {
+
+    if (!this.AddForm.valid) {
+      Object.values(this.AddForm.controls).forEach(control => {
+        if (control.invalid) {
+          control.markAsDirty();
+          control.updateValueAndValidity({ onlySelf: true });
+        }
+      });
+      return;
+    }
+
     var req = {
       fullName: this.AddForm.controls["fullName"].value,
       userName: this.AddForm.controls["userName"].value,
@@ -383,17 +402,21 @@ export class Quanlynhanvien implements OnInit {
       phongBan: this.AddForm.controls["phongBan"].value,
       password: this.AddForm.controls["password"].value,
       directManagerCode: this.AddForm.controls["directManagerCode"].value,
+      dateCCCD: formatDate(
+        this.AddForm.value.dateCCCD,
+        'yyyy-MM-dd',
+        'en-US'
+      ),
+      addressCCCD: this.AddForm.controls["addressCCCD"].value,
     }
-
-    console.log(req);
 
     this.api.RegisAccount(req).subscribe({
       next: (res) => {
-        if(res.status == "SUCCESS"){
+        if (res.status == "SUCCESS") {
           this.message.create(res.status.toLowerCase(), res.message);
           this.isShowModalAddUser.set(false);
-          this.SearchUser();  
-        }else{
+          this.SearchUser();
+        } else {
           this.message.create(res.status.toLowerCase(), res.message);
         }
       }, error: (err) => {
