@@ -105,7 +105,7 @@ export class Quanlynhanvien implements OnInit {
       id: ['', [Validators.required]],
       fullName: ['', [Validators.required]],
       userName: ['', [Validators.required]],
-      email: ['', [Validators.required]],
+      email: [''],
       phoneNumber: ['', [Validators.required]],
       address: ['', [Validators.required]],
       avatar: [''],
@@ -123,7 +123,7 @@ export class Quanlynhanvien implements OnInit {
     this.AddForm = this.formBuilder.group({
       fullName: ['', [Validators.required]],
       userName: ['', [Validators.required]],
-      email: ['', [Validators.required]],
+      email: [''],
       phoneNumber: ['', [Validators.required]],
       address: ['', [Validators.required]],
       avatar: [''],
@@ -136,6 +136,7 @@ export class Quanlynhanvien implements OnInit {
       directManagerCode: [''],
       cccdDate: ['',[Validators.required]],
       cccdAddress: ['',[Validators.required]],
+      hireDate: ['',[Validators.required]],
     });
     this.SearchUser();
     this.GetDSRole();
@@ -319,7 +320,11 @@ export class Quanlynhanvien implements OnInit {
           .split('T')[0]
       );
 
-      console.log(this.UpdateForm.value);
+      this.UpdateForm.get('cccdDate')?.setValue(
+        new Date(this.UpdateForm.get('cccdDate')?.value)
+          .toISOString()
+          .split('T')[0]
+      );
 
       this.api.UpdateUser(this.UpdateForm.value).subscribe(res => {
         if (res.status == "SUCCESS") {

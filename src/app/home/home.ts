@@ -54,6 +54,7 @@ export class Home implements OnInit {
   CurrentUser: any = null;
   isShowModalChangePassword = signal(false);
   formChangePassword: FormGroup;
+  isCollapsed = signal(true);
   constructor(
     private router: Router,
     private authService: AuthService,
@@ -90,6 +91,10 @@ export class Home implements OnInit {
   }
 
   onHandleGoTo(routerlink: string, breacum: string) {
+    if (window.innerWidth < 992) {
+      this.isCollapsed.set(true);
+      console.log(this.isCollapsed());
+    }
     this.router.navigate([routerlink]);
     this.breacums = breacum.split(',');
   }
@@ -125,7 +130,7 @@ export class Home implements OnInit {
         if (res.status == 'SUCCESS') {
           this.message.create('success', 'Đổi mật khẩu thành công');
           this.handleLogOut();
-        }else{
+        } else {
           this.message.create(res.status.toLowerCase(), res.message);
         }
       },
