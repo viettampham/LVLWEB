@@ -1,0 +1,100 @@
+import { Component, OnInit, signal } from '@angular/core';
+import { NzCardModule } from 'ng-zorro-antd/card';
+import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzTableModule } from 'ng-zorro-antd/table';
+import { NzTagModule } from 'ng-zorro-antd/tag';
+import { NzGridModule } from 'ng-zorro-antd/grid';
+import { Api } from '../services/api';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzInputModule } from 'ng-zorro-antd/input';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzPaginationModule } from 'ng-zorro-antd/pagination';
+
+@Component({
+  imports: [NzCardModule, NzDatePickerModule, NzSelectModule, NzIconModule,
+    NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzButtonModule, ReactiveFormsModule, CommonModule,
+    NzDatePickerModule, NzSelectModule, NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzPaginationModule],
+  selector: 'app-check-in-out',
+  styleUrl: './check-in-out.scss',
+  templateUrl: './check-in-out.html',
+})
+export class CheckInOut implements OnInit {
+  listData = signal<any[]>([]);
+
+  pageIndex = signal(1);
+  pageSize = signal(10);
+  totalRecords = signal(0);
+  SearchForm: FormGroup;
+  constructor(private api:Api, private message: NzMessageService,private formBuilder: FormBuilder,) {
+    const today = new Date();
+    const firstDayOfMonth = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      1
+    );
+    this.SearchForm = this.formBuilder.group({
+      code: [''],
+      fromDate: [firstDayOfMonth],
+      toDate: [today],
+    });
+  }
+
+  async ngOnInit(): Promise<void> {
+    await this.SearchData();
+  }
+
+  SearchData(){
+    var req = {
+      pageIndex: this.pageIndex(),
+      pageSize: this.pageSize(),
+      code: this.SearchForm.controls['code'].value,
+      fromDate: this.SearchForm.controls['fromDate'].value,
+      toDate: this.SearchForm.controls['toDate'].value,
+    };
+    this.api.SearchDuLieuChamCong(req).subscribe({
+      next:(res)=>{
+        this.message.create(res.status.toLowerCase(), "Lấy dữ liệu thành công");
+        if(res.status == "SUCCESS"){
+          this.listData.set(res.data.data);
+          this.totalRecords.set(res.data.totalRecords);
+        }else{
+          this.listData.set([]);
+          this.totalRecords.set(0);
+        }
+      },error: (err)=>{
+        this.message.error("Lấy dữ liệu thất bại");
+        this.listData.set([]);
+        this.totalRecords.set(0);
+      }
+    });
+  }
+
+  ChangePageIndex(pageIndex: number) {
+    this.pageIndex.set(pageIndex);
+    this.SearchData();
+  }
+
+  ChangePageSize(pageSize: number) {
+    this.pageSize.set(pageSize);
+    this.SearchData();
+  }
+
+  SyncData(){
+    console.log("SyncData");
+    this.api.SyncChamCong().subscribe({
+      next:(res)=>{
+        if(res.success){
+          this.message.create("success", "Đồng bộ dữ liệu thành công");
+        }else{
+          this.message.error("Đồng bộ dữ liệu thất bại");
+        }
+      },error: (err)=>{
+        this.message.error("Đồng bộ dữ liệu thất bại");
+      }
+    })
+  }
+}

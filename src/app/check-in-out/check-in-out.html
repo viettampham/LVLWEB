@@ -1,0 +1,154 @@
+<div class="attendance-page">
+  <!-- Header -->
+  <div class="page-header">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2>Dữ liệu chấm công dựa trên máy chấm công</h2>
+      <div class="action-group">
+        <button nz-button nzType="default">
+          <span nz-icon nzType="reload"></span>
+          Làm mới
+        </button>
+
+        <button (click)="SyncData()" nz-button nzType="primary">
+          <span nz-icon nzType="sync"></span>
+          Đồng bộ dữ liệu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter -->
+  <nz-card nzTitle="Bộ lọc tìm kiếm" style="margin-top: 8px">
+    <form nz-form nzLayout="inline" [formGroup]="SearchForm" (ngSubmit)="SearchData()">
+      <div style="display: flex; gap: 16px; align-items: center">
+        <nz-form-item>
+          <nz-form-control>
+            <nz-date-picker nzFormat="dd-MM-yyyy" formControlName="fromDate" nzPlaceHolder="Từ ngày"> </nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <nz-date-picker nzFormat="dd-MM-yyyy" formControlName="toDate" nzPlaceHolder="Đến ngày"> </nz-date-picker>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <input nz-input formControlName="code" placeholder="Mã nhân viên" />
+          </nz-form-control>
+        </nz-form-item>
+
+        <button nz-button nzType="primary" type="submit">
+          <span nz-icon nzType="search"></span>
+          Tìm kiếm
+        </button>
+      </div>
+    </form>
+  </nz-card>
+
+  <!-- Statistic -->
+
+  <div class="summary-row">
+    <nz-card class="summary-card">
+      <div class="summary-content">
+        <div>
+          <div class="label">Tổng lượt chấm công</div>
+          <div class="number">12,568</div>
+        </div>
+        <div class="icon-box blue">
+          <span nz-icon nzType="team" nzTheme="outline"></span>
+        </div>
+      </div>
+      <div class="card-footer">Tổng dữ liệu chấm công</div>
+    </nz-card>
+
+    <nz-card class="summary-card">
+      <div class="summary-content">
+        <div>
+          <div class="label">Hôm nay</div>
+          <div class="number">315</div>
+        </div>
+        <div class="icon-box green">
+          <span nz-icon nzType="calendar" nzTheme="outline"></span>
+        </div>
+      </div>
+      <div class="card-footer">Lượt chấm công hôm nay</div>
+    </nz-card>
+
+    <nz-card class="summary-card">
+      <div class="summary-content">
+        <div>
+          <div class="label">Đi muộn</div>
+          <div class="number">24</div>
+        </div>
+        <div class="icon-box orange">
+          <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
+        </div>
+      </div>
+      <div class="card-footer">Nhân viên đi muộn</div>
+    </nz-card>
+
+    <nz-card class="summary-card">
+      <div class="summary-content">
+        <div>
+          <div class="label">Tăng ca</div>
+          <div class="number">112</div>
+        </div>
+        <div class="icon-box purple">
+          <span nz-icon nzType="field-time" nzTheme="outline"></span>
+        </div>
+      </div>
+      <div class="card-footer">Lượt chấm công tăng ca</div>
+    </nz-card>
+  </div>
+
+  <!-- Table -->
+
+  <nz-card>
+    <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()">
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Mã NV</th>
+          <th>Họ tên</th>
+          <th>Thời gian</th>
+          <th>Loại</th>
+          <th>Nguồn</th>
+          <th>Máy</th>
+          <th>WorkCode</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of listData(); index as index">
+          <td>{{ (pageIndex() - 1) * pageSize() + index + 1 }}</td>
+          <td>{{ item.userFullCode }}</td>
+          <td>{{ item.userFullName }}</td>
+          <td>{{ item.timeStr | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td>
+            <nz-tag *ngIf="item.originType === 'I'" nzColor="green"> Vào làm </nz-tag>
+            <nz-tag *ngIf="item.originType === 'O'" nzColor="red"> Ra làm </nz-tag>
+            <nz-tag *ngIf="item.originType === 'OTI'" nzColor="purple"> Vào tăng ca </nz-tag>
+            <nz-tag *ngIf="item.originType === 'OTO'" nzColor="volcano"> Ra tăng ca </nz-tag>
+          </td>
+          <td>{{ item.source }}</td>
+          <td>{{ item.machineNo }}</td>
+          <td>{{ item.workCode }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+    <nz-pagination
+      [nzPageIndex]="pageIndex()"
+      [nzTotal]="totalRecords()"
+      [nzShowSizeChanger]="true"
+      [nzPageSize]="pageSize()"
+      [nzResponsive]="true"
+      [nzPageSizeOptions]="[10, 20, 30, 50]"
+      (nzPageIndexChange)="ChangePageIndex($event)"
+      (nzPageSizeChange)="ChangePageSize($event)"
+      [nzShowTotal]="totalTemplate"
+    />
+    <ng-template #totalTemplate let-total> Tổng số: {{ total }} bản ghi </ng-template>
+  </nz-card>
+</div>

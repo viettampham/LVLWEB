@@ -15,6 +15,7 @@ import { Listleave } from './listleave/listleave';
 import { Approveleave } from './approveleave/approveleave';
 import { ReportLeave } from './report-leave/report-leave';
 import { TiepNhanNghiPhep } from './tiep-nhan-nghi-phep/tiep-nhan-nghi-phep';
+import { CheckInOut } from './check-in-out/check-in-out';
 export const routes: Routes = [
   {
     path: 'home',
@@ -74,6 +75,10 @@ export const routes: Routes = [
       {
         path: 'tiepnhannghiphep',
         component: TiepNhanNghiPhep,
+      },
+      {
+        path: 'checkinout',
+        component: CheckInOut,
       },
     ],
   },
