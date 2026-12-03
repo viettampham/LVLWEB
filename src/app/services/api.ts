@@ -303,4 +303,16 @@ export class Api {
   SyncChamCong = () => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/sync-cham-cong`, null);
   };
+
+  GetpagingRegisForLunch = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-paging-RegisForLunch`, req);
+  }
+
+  RegisForLunch = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/regis-for-lunch`, req);
+  }
+
+  GetDsDiemDanhAnTrua = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-paging-ds-diem-danh-an-trua`, req);
+  }
 }

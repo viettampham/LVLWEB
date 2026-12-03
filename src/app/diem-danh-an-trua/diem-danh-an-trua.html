@@ -1,0 +1,111 @@
+<nz-card class="filter-card">
+
+    <form [formGroup]="formSearch">
+
+        <div class="search-wrapper">
+
+            <div class="search-item">
+                <label>Ngày ăn trưa</label>
+                <nz-date-picker nzFormat="dd/MM/yyyy" formControlName="dateRegis" nzPlaceHolder="Chọn ngày"
+                    style="width:100%">
+                </nz-date-picker>
+            </div>
+
+            <div class="search-item">
+                <label>Họ tên</label>
+
+                <input nz-input formControlName="fullName" placeholder="Nhập họ tên">
+            </div>
+
+            <div class="search-item">
+                <label>Phòng ban</label>
+
+                <input nz-input formControlName="department" placeholder="Nhập phòng ban">
+            </div>
+
+            <div class="search-action">
+
+                <button nz-button nzType="primary" (click)="GetDsDiemDanh()">
+
+                    <span nz-icon nzType="search"></span>
+                    Tìm kiếm
+
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</nz-card>
+
+<nz-card nzTitle="Danh sách nhân viên đăng ký">
+    <nz-table [nzData]="listData()" nzBordered [nzPageSize]="20">
+        <thead>
+            <tr>
+                <th width="60">
+                    STT
+                </th>
+                <th width="120">
+                    Điểm danh
+                </th>
+                <th>Mã NV</th>
+                <th>Họ tên</th>
+                <th>Phòng ban</th>
+                <th>Thời gian điểm danh</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let item of listData(); let i=index">
+                <td>
+                    {{i+1}}
+                </td>
+                <td>
+                    <label nz-checkbox (ngModelChange)="checkAttendance(item)">
+                    </label>
+                </td>
+
+                <td>
+                    {{item.code}}
+                </td>
+
+                <td>
+                    {{item.fullName}}
+                </td>
+
+                <td>
+                    {{item.department}}
+                </td>
+
+                <td>
+
+                    {{item.checkTime | date:'dd/MM/yyyy HH:mm:ss'}}
+
+                </td>
+
+                <td>
+
+                    <nz-tag *ngIf="item.isChecked" nzColor="green">
+
+                        Đã ăn
+
+                    </nz-tag>
+
+                    <nz-tag *ngIf="!item.isChecked" nzColor="orange">
+
+                        Chưa ăn
+
+                    </nz-tag>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </nz-table>
+
+</nz-card>

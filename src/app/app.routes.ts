@@ -16,6 +16,8 @@ import { Approveleave } from './approveleave/approveleave';
 import { ReportLeave } from './report-leave/report-leave';
 import { TiepNhanNghiPhep } from './tiep-nhan-nghi-phep/tiep-nhan-nghi-phep';
 import { CheckInOut } from './check-in-out/check-in-out';
+import { RegisForLunch } from './regis-for-lunch/regis-for-lunch';
+import { DiemDanhAnTrua } from './diem-danh-an-trua/diem-danh-an-trua';
 export const routes: Routes = [
   {
     path: 'home',
@@ -79,6 +81,14 @@ export const routes: Routes = [
       {
         path: 'checkinout',
         component: CheckInOut,
+      },
+      {
+        path: 'regisforluch',
+        component: RegisForLunch,
+      },
+      {
+        path: 'diemdanhantrua',
+        component: DiemDanhAnTrua,
       },
     ],
   },

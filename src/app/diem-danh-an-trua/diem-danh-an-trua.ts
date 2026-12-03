@@ -1,0 +1,83 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
+import { NzGridModule } from 'ng-zorro-antd/grid';
+import { NzCardModule } from 'ng-zorro-antd/card';
+import { NzTableModule } from 'ng-zorro-antd/table';
+import { Api } from '../services/api';
+import { NzTagModule } from 'ng-zorro-antd/tag';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzInputModule } from 'ng-zorro-antd/input';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+
+@Component({
+  imports: [CommonModule, NzGridModule, NzCardModule, NzTableModule, NzTagModule, NzDatePickerModule, ReactiveFormsModule, NzInputModule, NzButtonModule],
+  selector: 'app-diem-danh-an-trua',
+  styleUrl: './diem-danh-an-trua.scss',
+  templateUrl: './diem-danh-an-trua.html',
+})
+export class DiemDanhAnTrua implements OnInit {
+  listData = signal<any[]>([]);
+  pageIndex = signal(1);
+  pageSize = signal(200);
+  totalRecords = signal(0);
+  formSearch: FormGroup;
+
+  constructor(private api: Api, private fb: FormBuilder, private message: NzMessageService) {
+    const today = new Date();
+    this.formSearch = this.fb.group({
+      dateRegis: [today],
+      fullName: [],
+      department: []
+    })
+  }
+  ngOnInit(): void {
+    throw new Error('Method not implemented.');
+  }
+
+  GetDsDiemDanh() {
+    const date = this.formSearch.value.dateRegis;
+    const dateRegis =
+      date.getFullYear() +
+      '-' +
+      String(date.getMonth() + 1).padStart(2, '0') +
+      '-' +
+      String(date.getDate()).padStart(2, '0');
+    var req = {
+      pageIndex: this.pageIndex(),
+      pageSize: this.pageSize(),
+      dateRegis: dateRegis,
+      fullName: this.formSearch.controls["fullName"].value,
+      department: this.formSearch.controls["department"].value
+    }
+    this.api.GetDsDiemDanhAnTrua(req).subscribe({
+      next: (res) => {
+        this.message.create(res.status.toLowerCase(), res.message);
+        if (res.status == "SUCCESS") {
+          this.listData.set(res.data.data);
+          this.totalRecords.set(res.totalRecords);
+        } else {
+          this.listData.set([]);
+          this.totalRecords.set(0);
+        }
+      }, error: (err) => {
+        this.message.create("error", "Lỗi " + err.message);
+        this.listData.set([]);
+        this.totalRecords.set(0);
+      }
+    })
+  }
+
+
+
+  checkAttendance(item: any) {
+    if (item.isChecked) {
+      item.checkTime = new Date();
+      this.api.GetDsDiemDanhAnTrua({
+        id: item.id
+      }).subscribe();
+    }
+  }
+
+}
