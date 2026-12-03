@@ -10,9 +10,23 @@ import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 
 @Component({
-  imports: [CommonModule, NzGridModule, NzCardModule, NzTableModule, NzTagModule, NzDatePickerModule, ReactiveFormsModule, NzInputModule, NzButtonModule],
+  imports: [
+    CommonModule,
+    NzGridModule,
+    NzCardModule,
+    NzTableModule,
+    NzTagModule,
+    NzDatePickerModule,
+    ReactiveFormsModule,
+    NzInputModule,
+    NzButtonModule,
+    NzCheckboxModule,
+    NzSelectModule,
+  ],
   selector: 'app-diem-danh-an-trua',
   styleUrl: './diem-danh-an-trua.scss',
   templateUrl: './diem-danh-an-trua.html',
@@ -24,16 +38,21 @@ export class DiemDanhAnTrua implements OnInit {
   totalRecords = signal(0);
   formSearch: FormGroup;
 
-  constructor(private api: Api, private fb: FormBuilder, private message: NzMessageService) {
+  constructor(
+    private api: Api,
+    private fb: FormBuilder,
+    private message: NzMessageService,
+  ) {
     const today = new Date();
     this.formSearch = this.fb.group({
       dateRegis: [today],
       fullName: [],
-      department: []
-    })
+      department: [],
+      status: ['Chưa check'],
+    });
   }
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.GetDsDiemDanh();
   }
 
   GetDsDiemDanh() {
@@ -48,36 +67,84 @@ export class DiemDanhAnTrua implements OnInit {
       pageIndex: this.pageIndex(),
       pageSize: this.pageSize(),
       dateRegis: dateRegis,
-      fullName: this.formSearch.controls["fullName"].value,
-      department: this.formSearch.controls["department"].value
-    }
+      fullName: this.formSearch.controls['fullName'].value,
+      department: this.formSearch.controls['department'].value,
+      status: this.formSearch.controls['status'].value,
+    };
     this.api.GetDsDiemDanhAnTrua(req).subscribe({
       next: (res) => {
-        this.message.create(res.status.toLowerCase(), res.message);
-        if (res.status == "SUCCESS") {
+        if (res.status == 'SUCCESS') {
           this.listData.set(res.data.data);
           this.totalRecords.set(res.totalRecords);
         } else {
+          this.message.create(res.status.toLowerCase(), res.message);
           this.listData.set([]);
           this.totalRecords.set(0);
         }
-      }, error: (err) => {
-        this.message.create("error", "Lỗi " + err.message);
+      },
+      error: (err) => {
+        this.message.create('error', 'Lỗi ' + err.message);
         this.listData.set([]);
         this.totalRecords.set(0);
-      }
-    })
+      },
+    });
   }
-
-
-
-  checkAttendance(item: any) {
-    if (item.isChecked) {
-      item.checkTime = new Date();
-      this.api.GetDsDiemDanhAnTrua({
-        id: item.id
-      }).subscribe();
+  
+  lstIdChecked: number[] = [];
+  onCheckChange(checked: boolean, id: number) {
+    if (checked) {
+      this.lstIdChecked.push(id);
+    } else {
+      this.lstIdChecked = this.lstIdChecked.filter((v) => v !== id);
     }
   }
 
+  confirmCheck(id: number){
+    this.lstIdChecked.push(id);
+    var req = {
+      LstId: this.lstIdChecked,
+    }
+    this.api.XacNhanAnTrua(req).subscribe({
+      next: (res) => {
+        if (res.status == 'SUCCESS') {
+          this.message.create('success', res.message);
+          this.GetDsDiemDanh();
+          this.lstIdChecked = [];
+        } else {
+          this.message.create('error', res.message);
+          this.lstIdChecked = [];
+        }
+      },
+      error: (err) => {
+        this.message.create('error', 'Lỗi ' + err.message);
+        this.lstIdChecked = [];
+      },
+    });
+  }
+
+  confirmCheckMultiple() {
+    if (this.lstIdChecked.length === 0) {
+      this.message.create('warning', 'Vui lòng chọn ít nhất một mục để xác nhận.');
+      return;
+    }
+    var req = {
+      LstId: this.lstIdChecked,
+    };
+    this.api.XacNhanAnTrua(req).subscribe({
+      next: (res) => {
+        if (res.status == 'SUCCESS') {
+          this.message.create('success', res.message);
+          this.GetDsDiemDanh();
+          this.lstIdChecked = [];
+        } else {
+          this.message.create('error', res.message);
+          this.lstIdChecked = [];
+        }
+      },
+      error: (err) => {
+        this.message.create('error', 'Lỗi ' + err.message);
+        this.lstIdChecked = [];
+      },
+    });
+  }
 }

@@ -305,14 +305,32 @@ export class Api {
   };
 
   GetpagingRegisForLunch = (req: any) => {
-    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-paging-RegisForLunch`, req);
-  }
+    return this.httpClient.post<any>(
+      `${environment.api_domain}/api/User/get-paging-RegisForLunch`,
+      req,
+    );
+  };
 
   RegisForLunch = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/regis-for-lunch`, req);
-  }
+  };
 
   GetDsDiemDanhAnTrua = (req: any) => {
-    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-paging-ds-diem-danh-an-trua`, req);
+    return this.httpClient.post<any>(
+      `${environment.api_domain}/api/User/get-paging-ds-diem-danh-an-trua`,
+      req,
+    );
+  };
+
+  importListLunch(formData: FormData) {
+    return this.httpClient.post(`${environment.api_domain}/api/User/import-data-lunch`, formData);
+  }
+
+  GetDetailRegisForLunchById = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-regis-detail-by-id`, req);
+  }
+
+  XacNhanAnTrua = (req: any) =>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/xac-nhan-an-trua`, req);
   }
 }
