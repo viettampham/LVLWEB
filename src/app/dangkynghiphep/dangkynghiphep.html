@@ -47,11 +47,8 @@
                   <nz-form-control nzErrorTip="Chọn loại nghỉ phép!">
                     <nz-select formControlName="leaveType">
                       <nz-option nzValue="" nzLabel="-- Chọn loại nghỉ phép --" />
-                      <nz-option
-                        *ngFor="let item of DsTypeLeave()"
-                        nzValue="{{ item.leaveType1 }}"
-                        nzLabel="{{ item.leaveType1 }}"
-                      />
+                      <nz-option *ngFor="let item of DsTypeLeave()" nzValue="{{ item.leaveType1 }}"
+                        nzLabel="{{ item.leaveType1 }}" />
                     </nz-select>
                   </nz-form-control>
                 </nz-form-item>
@@ -62,12 +59,36 @@
                 <nz-form-item>
                   <nz-form-control nzErrorTip="Chọn ca nghỉ!">
                     <nz-select formControlName="typeShift">
-                      <nz-option nzValue="" nzLabel="-- Chọn thời hạn nghỉ phép --" />
-                      <nz-option nzValue="Nghỉ buổi sáng" nzLabel="Nghỉ buổi sáng" />
-                      <nz-option nzValue="Nghỉ buổi chiều" nzLabel="Nghỉ buổi chiều" />
-                      <nz-option nzValue="Nghỉ cả ngày" nzLabel="Nghỉ cả ngày" />
-                      <nz-option nzValue="Nghỉ dài ngày" nzLabel="Nghỉ dài ngày" />
+
+                      <nz-option nzValue="" nzLabel="-- Chọn thời hạn nghỉ phép --">
+                      </nz-option>
+
+                      <nz-option-group nzLabel="Nghỉ theo buổi">
+                        <nz-option nzValue="Nghỉ buổi sáng" nzLabel="Nghỉ buổi sáng">
+                        </nz-option>
+
+                        <nz-option nzValue="Nghỉ buổi chiều" nzLabel="Nghỉ buổi chiều">
+                        </nz-option>
+                      </nz-option-group>
+
+                      <nz-option-group nzLabel="Nghỉ theo ca">
+                        <nz-option nzValue="Nghỉ cả ca" nzLabel="Nghỉ cả ca">
+                        </nz-option>
+
+                        <nz-option nzValue="Nghỉ nửa ca" nzLabel="Nghỉ nửa ca">
+                        </nz-option>
+                      </nz-option-group>
+
+                      <nz-option-group nzLabel="Nghỉ theo ngày">
+                        <nz-option nzValue="Nghỉ cả ngày" nzLabel="Nghỉ cả ngày">
+                        </nz-option>
+
+                        <nz-option nzValue="Nghỉ dài ngày" nzLabel="Nghỉ dài ngày">
+                        </nz-option>
+                      </nz-option-group>
+
                     </nz-select>
+
                   </nz-form-control>
                 </nz-form-item>
               </div>
@@ -78,11 +99,8 @@
                   <nz-form-control nzErrorTip="Chọn người bàn giao công việc!">
                     <nz-select formControlName="assigneeCode">
                       <nz-option nzValue="" nzLabel="-- Người bàn giao --" />
-                      <nz-option
-                        *ngFor="let item of ListAssignee()"
-                        nzValue="{{ item.code }}"
-                        nzLabel="{{ item.name }}"
-                      />
+                      <nz-option *ngFor="let item of ListAssignee()" nzValue="{{ item.code }}"
+                        nzLabel="{{ item.name }}" />
                     </nz-select>
                   </nz-form-control>
                 </nz-form-item>
@@ -94,11 +112,8 @@
                   <nz-form-control nzErrorTip="Chọn người tiếp nhận!">
                     <nz-select nzDisabled formControlName="pendingAsignee">
                       <nz-option nzValue="" nzLabel="-- Người tiếp nhận --" />
-                      <nz-option
-                        *ngFor="let item of ListPendingAsignee()"
-                        nzValue="{{ item.code }}"
-                        nzLabel="{{ item.name }}"
-                      />
+                      <nz-option *ngFor="let item of ListPendingAsignee()" nzValue="{{ item.code }}"
+                        nzLabel="{{ item.name }}" />
                     </nz-select>
                   </nz-form-control>
                 </nz-form-item>
@@ -107,27 +122,28 @@
 
             <div class="row">
               <div class="form-group">
-                <label>Từ ngày</label>
+                <label>Từ thời điểm</label>
                 <nz-form-item>
                   <nz-form-control nzErrorTip="Chọn từ ngày!">
-                    <nz-date-picker
-                      [nzDisabledDate]="disabledFromDate"
-                      formControlName="fromDate"
-                      nzFormat="dd/MM/yyyy"
-                    ></nz-date-picker>
+                    <nz-date-picker [nzShowTime]="{
+                      nzFormat: 'HH:mm',
+                      nzDefaultOpenValue: defaultTime
+                    }" [nzDisabledDate]="disabledFromDate" formControlName="fromDate"
+                      nzFormat="dd/MM/yyyy HH:mm"></nz-date-picker>
+
                   </nz-form-control>
                 </nz-form-item>
               </div>
 
               <div class="form-group" *ngIf="leaveShift()">
-                <label>Đến ngày</label>
+                <label>Đến thời điểm</label>
                 <nz-form-item>
                   <nz-form-control nzErrorTip="Chọn đến ngày!">
-                    <nz-date-picker
-                      formControlName="toDate"
-                      [nzDisabledDate]="disabledToDate"
-                      nzFormat="dd/MM/yyyy"
-                    ></nz-date-picker>
+                    <nz-date-picker [nzShowTime]="{
+                      nzFormat: 'HH:mm',
+                      nzDefaultOpenValue: defaultTime
+                    }" formControlName="toDate" [nzDisabledDate]="disabledToDate"
+                      nzFormat="dd/MM/yyyy HH:mm"></nz-date-picker>
                   </nz-form-control>
                 </nz-form-item>
               </div>
@@ -155,12 +171,7 @@
               <button nz-button (click)="resetForm()">
                 <nz-icon nzType="clear" nzTheme="outline" />Làm mới
               </button>
-              <button
-                nz-button
-                [nzLoading]="loadings()[0]"
-                nzType="primary"
-                (click)="handleRegisleave(0)"
-              >
+              <button nz-button [nzLoading]="loadings()[0]" nzType="primary" (click)="handleRegisleave(0)">
                 <nz-icon nzType="send" nzTheme="outline" />Đăng ký số
               </button>
             </div>
@@ -197,16 +208,13 @@
 
 <nz-result *ngIf="isPhatHanh()" nzStatus="success">
   <div nz-result-content style="background-color: white">
-    <div
-      style="display: flex; flex-direction: column; justify-content: center; align-items: center"
-    >
+    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center">
       <p style="font-size: 22px; font-weight: 500">{{ leaveItem().messageNotice }}</p>
       <p class="sub-title" style="font-size: 18px">
         Mã đơn:
         <span class="leave-code" style="color: #0087ff; font-weight: 600">{{
           leaveItem().code
-        }}</span
-        >.
+          }}</span>.
         {{ leaveItem().message }}
       </p>
     </div>
@@ -225,12 +233,8 @@
       <nz-icon nzType="info-circle" nzTheme="outline" /> Xem chi tiết đơn
     </button>
 
-    <button
-      (click)="PhatHanhDon(leaveItem().code)"
-      *ngIf="leaveItem().status == 'Đăng ký số'"
-      nz-button
-      nzType="primary"
-    >
+    <button (click)="PhatHanhDon(leaveItem().code)" *ngIf="leaveItem().status == 'Đăng ký số'" nz-button
+      nzType="primary">
       <nz-icon nzType="send" nzTheme="outline" /> Phát hành đơn
     </button>
 
@@ -244,15 +248,8 @@
   </div>
 </nz-result>
 
-<nz-modal
-  [(nzVisible)]="isVisible"
-  nzWidth=""
-  nzTitle="CHI TIẾT ĐƠN XIN NGHỈ PHÉP"
-  (nzOnCancel)="handleCancel()"
-  [nzMaskClosable]="false"
-  [nzStyle]="{ top: '0px' }"
-  [nzFooter]="modalFooter"
->
+<nz-modal [(nzVisible)]="isVisible" nzWidth="" nzTitle="CHI TIẾT ĐƠN XIN NGHỈ PHÉP" (nzOnCancel)="handleCancel()"
+  [nzMaskClosable]="false" [nzStyle]="{ top: '0px' }" [nzFooter]="modalFooter">
   <ng-template #modalFooter>
     <button nz-button (click)="handleCancel()">
       <nz-icon nzType="close"></nz-icon>
@@ -264,12 +261,8 @@
       Sửa đơn
     </button>
 
-    <button
-      *ngIf="leaveItem().status == 'Đăng ký số'"
-      (click)="PhatHanhDon(leaveItem().code)"
-      nz-button
-      nzType="primary"
-    >
+    <button *ngIf="leaveItem().status == 'Đăng ký số'" (click)="PhatHanhDon(leaveItem().code)" nz-button
+      nzType="primary">
       <nz-icon nzType="send"></nz-icon>
       Phát hành
     </button>
@@ -284,7 +277,7 @@
             Ngày tạo:
             <span style="color: #1677ff">{{
               leaveItem().createDate | date: 'dd/MM/yyyy HH:mm'
-            }}</span>
+              }}</span>
           </div>
         </div>
 
@@ -369,11 +362,8 @@
 
       <!-- Luồng phê duyệt -->
       <nz-card nzTitle="Luồng phê duyệt" class="mt-16">
-        <nz-steps
-          nzSize="small"
-          [nzDirection]="isMobile ? 'vertical' : 'horizontal'"
-          [nzCurrent]="leaveItem().currentStep"
-        >
+        <nz-steps nzSize="small" [nzDirection]="isMobile ? 'vertical' : 'horizontal'"
+          [nzCurrent]="leaveItem().currentStep">
           <nz-step nzTitle="Tạo đơn"> </nz-step>
 
           <nz-step nzTitle="Phát hành"> </nz-step>
@@ -392,9 +382,7 @@
           <nz-timeline-item *ngFor="let item of leaveItem().lstLog" color="green">
             <strong>{{ item.action }}</strong> - <strong>{{ item.approverName }}</strong>
             <p>{{ item.actionTime | date: 'dd/MM/yyyy HH:mm:ss' }}</p>
-            <span *ngIf="item.comment != ''"
-              ><nz-icon nzType="comment" nzTheme="outline" />: {{ item.comment }}</span
-            >
+            <span *ngIf="item.comment != ''"><nz-icon nzType="comment" nzTheme="outline" />: {{ item.comment }}</span>
           </nz-timeline-item>
         </nz-timeline>
       </nz-card>

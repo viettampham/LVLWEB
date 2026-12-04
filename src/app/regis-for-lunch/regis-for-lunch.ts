@@ -142,9 +142,8 @@ export class RegisForLunch implements OnInit {
     formData.append('file', file);
 
     this.api.importListLunch(formData).subscribe({
-      next: (res) => {
-        console.log(res);
-        this.message.success('Import thành công');
+      next: (res: any) => {
+        this.message.create(res.status.toLowerCase(),res.message);
       },
       error: (err) => {
         console.error(err);

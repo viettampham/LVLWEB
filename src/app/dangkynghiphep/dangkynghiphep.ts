@@ -46,6 +46,7 @@ export class Dangkynghiphep implements OnInit {
   ListPendingAsignee = signal<any[]>([]);
   ListAssignee = signal<any[]>([]);
   isMobile = window.innerWidth < 576;
+  defaultTime = new Date(0, 0, 0, 8, 0, 0);
 
   constructor(private authService: AuthService,
     private router: Router,
@@ -150,7 +151,7 @@ export class Dangkynghiphep implements OnInit {
         totalDay: 1,
         toDate: this.FormRegisLeave.get('fromDate')?.value
       });
-    } else if (value === 'Nghỉ dài ngày') {
+    } else if (value === 'Nghỉ dài ngày' || value === "Nghỉ cả ca" || value === "Nghỉ nửa ca") {
       this.leaveShift.set(true);
       this.calculateDays();
     }
