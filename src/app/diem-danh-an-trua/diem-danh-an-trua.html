@@ -25,10 +25,11 @@
       </div>
       <div class="search-item">
         <label>Trạng thái</label>
-        <nz-select formControlName="status" nzPlaceHolder="Chọn trạng thái" style="width: 100%">
+        <nz-select (nzOpenChange)="GetDsDiemDanh()" formControlName="status" nzPlaceHolder="Chọn trạng thái" style="width: 100%">
           <nz-option nzValue="" nzLabel="--Chọn trạng thái" />
-          <nz-option nzValue="Đã check" nzLabel="Đã ăn" />
-          <nz-option nzValue="Chưa check" nzLabel="Chưa ăn" />
+          <nz-option nzValue="Không đăng ký" nzLabel="Không đăng ký" />
+          <nz-option nzValue="Ăn cơm trưa" nzLabel="Ăn cơm trưa" />
+          <nz-option nzValue="Đã check" nzLabel="Đã check" />
         </nz-select>
       </div>
 
@@ -87,9 +88,9 @@
         {{ item.checkTime | date: 'dd/MM/yyyy HH:mm:ss' }}
       </td>
       <td>
-        <nz-tag *ngIf="item.status == 'Đã check'" nzColor="green"> Đã ăn </nz-tag>
-
-        <nz-tag *ngIf="item.status == 'Chưa check'" nzColor="orange"> Chưa ăn </nz-tag>
+        <nz-tag *ngIf="item.status === 'Không đăng ký'" nzColor="purple"> Không đăng ký </nz-tag>
+        <nz-tag *ngIf="item.status === 'Ăn cơm trưa'" nzColor="orange"> Ăn cơm trưa </nz-tag>
+        <nz-tag *ngIf="item.status === 'Đã check'" nzColor="green"> Đã check </nz-tag>
       </td>
       <td width="60">
         <button

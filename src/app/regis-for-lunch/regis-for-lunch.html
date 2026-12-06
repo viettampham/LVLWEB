@@ -1,4 +1,4 @@
-<nz-card nzTitle="Danh sách đăng ký ăn trưa" class="regis-card">
+<nz-card nzTitle="Danh sách đăng ký huỷ ăn trưa" class="regis-card">
   <form nz-form [formGroup]="searchForm" nzLayout="vertical">
     <div nz-row [nzGutter]="24">
       <div nz-col [nzSpan]="6">
@@ -85,11 +85,6 @@
         <td>{{ item.createDate | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
         <td>
           <div style="display: flex; gap: 4px">
-            <nz-upload [nzBeforeUpload]="beforeUpload(item)" [nzShowUploadList]="false">
-              <button nz-button>
-                <nz-icon nzType="import" nzTheme="outline" />
-              </button>
-            </nz-upload>
             <button (click)="viewDetails(item.id)" nz-button nzType="primary">
               <nz-icon nzType="info" nzTheme="outline" />
             </button>
@@ -102,7 +97,7 @@
 
 <nz-modal
   [(nzVisible)]="isVisible"
-  nzTitle="Đăng ký ăn trưa"
+  nzTitle="Đăng ký huỷ ăn trưa"
   [nzWidth]="800"
   (nzOnCancel)="handleCancel()"
   (nzOnOk)="save()"
@@ -154,7 +149,11 @@
 
       <nz-form-item>
         <nz-form-label nzRequired> Import danh sách </nz-form-label>
-
+        <nz-upload [nzBeforeUpload]="beforeUpload()" [nzShowUploadList]="false">
+          <button nz-button>
+            <nz-icon nzType="import" nzTheme="outline" />
+          </button>
+        </nz-upload>
         <nz-form-control>
           <div class="upload-area">
             <!-- <nz-upload [nzBeforeUpload]="beforeUpload" [nzShowUploadList]="false">

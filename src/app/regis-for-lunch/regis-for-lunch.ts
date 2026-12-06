@@ -58,6 +58,7 @@ export class RegisForLunch implements OnInit {
   CurentUser: any;
   lstPhongBan = signal<any[]>([]);
   isDisable = true;
+  fileImport : any;
 
   constructor(
     private fb: FormBuilder,
@@ -126,30 +127,15 @@ export class RegisForLunch implements OnInit {
 
   selectedFile!: File;
 
-  beforeUpload = (item: any) => {
+  beforeUpload = () => {
     return (file: NzUploadFile): boolean => {
-      this.importFile(file as any, item.id);
+      this.importFile(file as any);
       return false;
     };
   };
 
-  importFile(file: File, idRegis: string): void {
-    console.log('Selected file:', file);
-    console.log('IdRegis:', idRegis);
-    const formData = new FormData();
-    formData.append('IdRegis', idRegis);
-    formData.append('CodeUser', this.CurentUser.CodeUser);
-    formData.append('file', file);
-
-    this.api.importListLunch(formData).subscribe({
-      next: (res: any) => {
-        this.message.create(res.status.toLowerCase(),res.message);
-      },
-      error: (err) => {
-        console.error(err);
-        this.message.error('Import thất bại');
-      },
-    });
+  importFile(file: File): void {
+    this.fileImport = file;
   }
 
   handleCancel() {
@@ -165,14 +151,14 @@ export class RegisForLunch implements OnInit {
       String(date.getMonth() + 1).padStart(2, '0') +
       '-' +
       String(date.getDate()).padStart(2, '0');
-    var req = {
-      department: this.formRegis.controls['department'].value,
-      dateRegis: dateRegis,
-      quantity: this.formRegis.controls['quantity'].value,
-      codeUser: this.CurentUser.CodeUser,
-    };
 
-    this.api.RegisForLunch(req).subscribe({
+    const formData = new FormData();
+    formData.append('CodeUser', this.CurentUser.CodeUser);
+    formData.append('file', this.fileImport);
+    formData.append('Department', this.formRegis.controls['department'].value);
+    formData.append('DateRegis', dateRegis);
+
+    this.api.RegisForLunch(formData).subscribe({
       next: (res) => {
         this.message.create(res.status.toLowerCase(), res.message);
         if (res.status == 'SUCCESS') {

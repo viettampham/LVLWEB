@@ -48,7 +48,7 @@ export class DiemDanhAnTrua implements OnInit {
       dateRegis: [today],
       fullName: [],
       department: [],
-      status: ['Chưa check'],
+      status: ['Ăn cơm trưa'],
     });
   }
   ngOnInit(): void {
