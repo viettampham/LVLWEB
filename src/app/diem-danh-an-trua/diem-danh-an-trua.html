@@ -3,12 +3,7 @@
     <div class="search-wrapper">
       <div class="search-item">
         <label>Ngày ăn trưa</label>
-        <nz-date-picker
-          nzFormat="dd/MM/yyyy"
-          formControlName="dateRegis"
-          nzPlaceHolder="Chọn ngày"
-          style="width: 100%"
-        >
+        <nz-date-picker (nzOnOpenChange)="GetDsDiemDanh()" nzFormat="dd/MM/yyyy" formControlName="dateRegis" nzPlaceHolder="Chọn ngày" style="width: 100%">
         </nz-date-picker>
       </div>
 
@@ -18,49 +13,47 @@
         <input nz-input formControlName="fullName" placeholder="Nhập họ tên" />
       </div>
 
-      <div class="search-item">
-        <label>Phòng ban</label>
-
-        <input nz-input formControlName="department" placeholder="Nhập phòng ban" />
-      </div>
-      <div class="search-item">
-        <label>Trạng thái</label>
-        <nz-select (nzOpenChange)="GetDsDiemDanh()" formControlName="status" nzPlaceHolder="Chọn trạng thái" style="width: 100%">
-          <nz-option nzValue="" nzLabel="--Chọn trạng thái" />
-          <nz-option nzValue="Không đăng ký" nzLabel="Không đăng ký" />
-          <nz-option nzValue="Ăn cơm trưa" nzLabel="Ăn cơm trưa" />
-          <nz-option nzValue="Đã check" nzLabel="Đã check" />
-        </nz-select>
-      </div>
-
       <div class="search-action">
         <button nz-button nzType="dashed" (click)="GetDsDiemDanh()">
           <span nz-icon nzType="search"></span>
-          Tìm kiếm
         </button>
       </div>
 
       <div class="search-action">
-        <button
-          nz-button
-          nzType="primary"
-          (click)="confirmCheckMultiple()"
-        >
-          Xác nhận
+        <button nz-button nzType="primary" (click)="confirmCheckMultiple()">
+          <nz-icon nzType="check" nzTheme="outline" />
         </button>
       </div>
     </div>
   </form>
 </nz-card>
 
-<nz-table [nzData]="listData()" nzBordered [nzPageSize]="20">
+<div class="status-tabs">
+  <div class="tab" style="display: flex; justify-content: space-between; align-items: center;" [class.active]="selectedStatus === 'Ăn cơm trưa'" (click)="changeStatus('Ăn cơm trưa')">
+    <span class="title">Ăn cơm trưa</span>
+    <span class="count"> {{ dataCount()?.countAnTrua }} </span>
+  </div>
+  <div class="tab" style="display: flex; justify-content: space-between; align-items: center;" [class.active]="selectedStatus === 'Không đăng ký'" (click)="changeStatus('Không đăng ký')">
+    <span class="title">Không đăng ký</span>
+    <span class="count"> {{ dataCount()?.countKhongDangKy }} </span>
+  </div>
+  <div class="tab" style="display: flex; justify-content: space-between; align-items: center;" [class.active]="selectedStatus === 'Đã check'" (click)="changeStatus('Đã check')">
+    <span class="title">Đã check</span>
+    <span class="count"> {{ dataCount()?.countDaCheck }} </span>
+  </div>
+  <div class="tab" style="display: flex; justify-content: space-between; align-items: center;" [class.active]="selectedStatus === ''" (click)="changeStatus('')">
+    <span class="title">Tất cả</span>
+    <span class="count"> {{ dataCount()?.countAll }} </span>
+  </div>
+</div>
+
+<nz-table *ngIf="!isMobile" [nzData]="listData()" nzBordered [nzPageSize]="20">
   <thead>
     <tr>
       <th width="60">STT</th>
       <th width="120">Điểm danh</th>
       <th>Mã NV</th>
       <th>Họ tên</th>
-      <!-- <th>Phòng ban</th> -->
       <th>Thời gian điểm danh</th>
       <th>Trạng thái</th>
       <th>Xác nhận</th>
@@ -73,7 +66,8 @@
         {{ i + 1 }}
       </td>
       <td>
-        <label nz-checkbox (nzCheckedChange)="onCheckChange($event, item.id)"> </label>
+        <label nz-checkbox [nzDisabled]="item.status == 'Đã check' || item.status == 'Không đăng ký' "
+          (nzCheckedChange)="onCheckChange($event, item.id)"> </label>
       </td>
       <td>
         {{ item.code }}
@@ -81,9 +75,7 @@
       <td>
         {{ item.fullName }}
       </td>
-      <!-- <td>
-          {{ item.department }}
-        </td> -->
+      
       <td>
         {{ item.checkTime | date: 'dd/MM/yyyy HH:mm:ss' }}
       </td>
@@ -93,15 +85,63 @@
         <nz-tag *ngIf="item.status === 'Đã check'" nzColor="green"> Đã check </nz-tag>
       </td>
       <td width="60">
-        <button
-          nz-button
-          nzType="primary"
-          (click)="confirmCheck(item.id)"
-          [disabled]="item.status == 'Đã check'"
-        >
+        <button nz-button nzType="primary" (click)="confirmCheck(item.id)"
+          [disabled]="item.status == 'Đã check' || item.status == 'Không đăng ký'">
           Xác nhận
         </button>
       </td>
     </tr>
   </tbody>
 </nz-table>
+
+<div *ngIf="isMobile" class="employee-list">
+  <nz-card
+    *ngFor="let item of listData(); let i = index"
+    class="employee-card"
+  >
+    <div class="card-header">
+      <div>
+        <div class="employee-name">{{ item.fullName }}</div>
+        <div class="employee-code">{{ item.code }}</div>
+      </div>
+
+      <nz-tag *ngIf="item.status === 'Không đăng ký'" nzColor="purple">
+        Không đăng ký
+      </nz-tag>
+
+      <nz-tag *ngIf="item.status === 'Ăn cơm trưa'" nzColor="orange">
+        Ăn cơm trưa
+      </nz-tag>
+
+      <nz-tag *ngIf="item.status === 'Đã check'" nzColor="green">
+        Đã check
+      </nz-tag>
+    </div>
+
+    <div class="card-content">
+      <div>
+        <strong>Thời gian:</strong>
+        {{ item.checkTime | date:'dd/MM/yyyy HH:mm:ss' }}
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <label
+        nz-checkbox
+        [nzDisabled]="item.status == 'Đã check' || item.status == 'Không đăng ký'"
+        (nzCheckedChange)="onCheckChange($event, item.id)"
+      >
+        Chọn
+      </label>
+
+      <button
+        nz-button
+        nzType="primary"
+        (click)="confirmCheck(item.id)"
+        [disabled]="item.status == 'Đã check' || item.status == 'Không đăng ký'"
+      >
+        Xác nhận
+      </button>
+    </div>
+  </nz-card>
+</div>

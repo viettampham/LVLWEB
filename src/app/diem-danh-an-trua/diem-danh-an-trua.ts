@@ -12,6 +12,7 @@ import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzIconModule } from 'ng-zorro-antd/icon';
 
 @Component({
   imports: [
@@ -26,6 +27,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
     NzButtonModule,
     NzCheckboxModule,
     NzSelectModule,
+    NzIconModule
   ],
   selector: 'app-diem-danh-an-trua',
   styleUrl: './diem-danh-an-trua.scss',
@@ -37,7 +39,9 @@ export class DiemDanhAnTrua implements OnInit {
   pageSize = signal(200);
   totalRecords = signal(0);
   formSearch: FormGroup;
-
+  selectedStatus = "Ăn cơm trưa";
+  dataCount = signal<any>(null);
+  isMobile = window.innerWidth < 768;
   constructor(
     private api: Api,
     private fb: FormBuilder,
@@ -47,12 +51,41 @@ export class DiemDanhAnTrua implements OnInit {
     this.formSearch = this.fb.group({
       dateRegis: [today],
       fullName: [],
-      department: [],
-      status: ['Ăn cơm trưa'],
+      // department: [],
+      // status: ['Ăn cơm trưa'],
     });
   }
   ngOnInit(): void {
     this.GetDsDiemDanh();
+    this.GetDataCount();
+  }
+
+  changeStatus(status: string) {
+    this.selectedStatus = status;
+    this.GetDsDiemDanh();
+  }
+
+  GetDataCount() {
+    const date = this.formSearch.value.dateRegis;
+    const dateRegis =
+      date.getFullYear() +
+      '-' +
+      String(date.getMonth() + 1).padStart(2, '0') +
+      '-' +
+      String(date.getDate()).padStart(2, '0');
+    var req = {
+      dateRegis: dateRegis
+    }
+    this.api.getDataCountDiemDanhAnTrua(req).subscribe({
+      next: (res) => {
+        console.log(res);
+        if (res.status == "SUCCESS") {
+          this.dataCount.set(res.data);
+        }
+      }, error: (err) => {
+        this.message.create("error", err.message);
+      }
+    })
   }
 
   GetDsDiemDanh() {
@@ -68,8 +101,9 @@ export class DiemDanhAnTrua implements OnInit {
       pageSize: this.pageSize(),
       dateRegis: dateRegis,
       fullName: this.formSearch.controls['fullName'].value,
-      department: this.formSearch.controls['department'].value,
-      status: this.formSearch.controls['status'].value,
+      // department: this.formSearch.controls['department'].value,
+      department: '',
+      status: this.selectedStatus,
     };
     this.api.GetDsDiemDanhAnTrua(req).subscribe({
       next: (res) => {
@@ -88,8 +122,9 @@ export class DiemDanhAnTrua implements OnInit {
         this.totalRecords.set(0);
       },
     });
+    this.GetDataCount();
   }
-  
+
   lstIdChecked: number[] = [];
   onCheckChange(checked: boolean, id: number) {
     if (checked) {
@@ -99,7 +134,7 @@ export class DiemDanhAnTrua implements OnInit {
     }
   }
 
-  confirmCheck(id: number){
+  confirmCheck(id: number) {
     this.lstIdChecked.push(id);
     var req = {
       LstId: this.lstIdChecked,
@@ -108,6 +143,7 @@ export class DiemDanhAnTrua implements OnInit {
       next: (res) => {
         if (res.status == 'SUCCESS') {
           this.message.create('success', res.message);
+
           this.GetDsDiemDanh();
           this.lstIdChecked = [];
         } else {

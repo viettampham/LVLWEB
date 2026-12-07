@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzGridModule } from 'ng-zorro-antd/grid';
 import { NzDatePickerModule } from 'ng-zorro-antd/date-picker';
@@ -19,6 +19,8 @@ import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { HttpClient } from '@angular/common/http';
+import { map, Observable } from 'rxjs';
 
 @Component({
   imports: [
@@ -44,6 +46,9 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   templateUrl: './regis-for-lunch.html',
 })
 export class RegisForLunch implements OnInit {
+  fileImport!: File;
+  fileList: NzUploadFile[] = [];
+
   listDetail = signal<any[]>([]);
   lstRegis = signal<any[]>([]);
   formRegis: FormGroup;
@@ -58,7 +63,7 @@ export class RegisForLunch implements OnInit {
   CurentUser: any;
   lstPhongBan = signal<any[]>([]);
   isDisable = true;
-  fileImport : any;
+  
 
   constructor(
     private fb: FormBuilder,
@@ -73,7 +78,7 @@ export class RegisForLunch implements OnInit {
     this.formRegis = this.fb.group({
       department: ['', Validators.required],
       dateRegis: [tomorrow, Validators.required],
-      quantity: [0, Validators.required],
+      // quantity: [0, Validators.required],
     });
     this.searchForm = this.fb.group({
       department: [''],
@@ -123,20 +128,16 @@ export class RegisForLunch implements OnInit {
     this.handleRegis();
   }
 
-  downloadTemplate() {}
+  downloadTemplate() { }
 
   selectedFile!: File;
 
-  beforeUpload = () => {
-    return (file: NzUploadFile): boolean => {
-      this.importFile(file as any);
-      return false;
-    };
-  };
+  beforeUpload = (file: NzUploadFile): boolean => {
+    this.fileImport = file as any;
+    this.fileList = [file];
 
-  importFile(file: File): void {
-    this.fileImport = file;
-  }
+    return false;
+  };
 
   handleCancel() {
     this.isVisible.set(false);

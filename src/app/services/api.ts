@@ -333,4 +333,8 @@ export class Api {
   XacNhanAnTrua = (req: any) =>{
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/xac-nhan-an-trua`, req);
   }
+
+  getDataCountDiemDanhAnTrua=(req:any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-data-count-regis-lunch`, req);
+  }
 }

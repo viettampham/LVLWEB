@@ -5,12 +5,8 @@
         <nz-form-item>
           <nz-form-label> Ngày ăn trưa </nz-form-label>
           <nz-form-control nzErrorTip="Vui lòng chọn ngày ăn">
-            <nz-date-picker
-              formControlName="dateRegis"
-              nzFormat="dd/MM/yyyy"
-              nzPlaceHolder="Chọn ngày ăn"
-              style="width: 100%"
-            >
+            <nz-date-picker formControlName="dateRegis" nzFormat="dd/MM/yyyy" nzPlaceHolder="Chọn ngày ăn"
+              style="width: 100%">
             </nz-date-picker>
           </nz-form-control>
         </nz-form-item>
@@ -20,18 +16,11 @@
         <nz-form-item>
           <nz-form-label> Phòng ban </nz-form-label>
           <nz-form-control nzErrorTip="Vui lòng nhập phòng ban">
-            <nz-select
-              formControlName="department"
-              nzPlaceHolder="Chọn phòng ban"
-              [nzDisabled]="isDisable"
-              style="width: 100%"
-            >
+            <nz-select formControlName="department" nzPlaceHolder="Chọn phòng ban" [nzDisabled]="isDisable"
+              style="width: 100%">
               <nz-option nzValue="" nzLabel="--Chọn phòng ban" />
-              <nz-option
-                *ngFor="let item of lstPhongBan()"
-                nzValue="{{ item.departmentName }}"
-                nzLabel="{{ item.departmentName }}"
-              />
+              <nz-option *ngFor="let item of lstPhongBan()" nzValue="{{ item.departmentName }}"
+                nzLabel="{{ item.departmentName }}" />
             </nz-select>
           </nz-form-control>
         </nz-form-item>
@@ -95,13 +84,8 @@
   </nz-table>
 </nz-card>
 
-<nz-modal
-  [(nzVisible)]="isVisible"
-  nzTitle="Đăng ký huỷ ăn trưa"
-  [nzWidth]="800"
-  (nzOnCancel)="handleCancel()"
-  (nzOnOk)="save()"
->
+<nz-modal [(nzVisible)]="isVisible" nzTitle="Đăng ký huỷ ăn trưa" [nzWidth]="800" (nzOnCancel)="handleCancel()"
+  (nzOnOk)="save()">
   <ng-container *nzModalContent>
     <form nz-form [formGroup]="formRegis">
       <div nz-row [nzGutter]="24">
@@ -110,12 +94,8 @@
             <nz-form-label nzRequired> Ngày ăn trưa </nz-form-label>
 
             <nz-form-control nzErrorTip="Vui lòng chọn ngày ăn">
-              <nz-date-picker
-                formControlName="dateRegis"
-                nzFormat="dd/MM/yyyy"
-                nzPlaceHolder="Chọn ngày ăn"
-                style="width: 100%"
-              >
+              <nz-date-picker formControlName="dateRegis" nzFormat="dd/MM/yyyy" nzPlaceHolder="Chọn ngày ăn"
+                style="width: 100%">
               </nz-date-picker>
             </nz-form-control>
           </nz-form-item>
@@ -131,27 +111,28 @@
           </nz-form-item>
         </div>
 
-        <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12">
+        <!-- <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12">
           <nz-form-item>
             <nz-form-label nzRequired> Số lượng </nz-form-label>
 
             <nz-form-control nzErrorTip="Nhập số lượng">
-              <input
-                type="number"
-                nz-input
-                formControlName="quantity"
-                placeholder="Nhập số lượng"
-              />
+              <input type="number" nz-input formControlName="quantity" placeholder="Nhập số lượng" />
             </nz-form-control>
           </nz-form-item>
-        </div>
+        </div> -->
       </div>
 
       <nz-form-item>
         <nz-form-label nzRequired> Import danh sách </nz-form-label>
-        <nz-upload [nzBeforeUpload]="beforeUpload()" [nzShowUploadList]="false">
+        <!-- <nz-upload [nzBeforeUpload]="beforeUpload()" [nzShowUploadList]="false">
           <button nz-button>
             <nz-icon nzType="import" nzTheme="outline" />
+          </button>
+        </nz-upload> -->
+        <nz-upload [nzBeforeUpload]="beforeUpload"  [nzFileList]="fileList" nzListType="picture">
+          <button nz-button>
+            <nz-icon nzType="upload"></nz-icon>
+            Upload
           </button>
         </nz-upload>
         <nz-form-control>
@@ -177,12 +158,8 @@
   </ng-container>
 </nz-modal>
 
-<nz-modal
-  [(nzVisible)]="isVisibleDS"
-  nzTitle="Danh sách chi tiết đăng ký ăn trưa"
-  [nzWidth]="960"
-  (nzOnCancel)="handleCancelDS()"
->
+<nz-modal [(nzVisible)]="isVisibleDS" nzTitle="Danh sách chi tiết đăng ký ăn trưa" [nzWidth]="960"
+  (nzOnCancel)="handleCancelDS()">
   <ng-container *nzModalContent>
     <nz-table [nzData]="lstDataDetailByID()" nzBordered>
       <thead>
