@@ -91,3 +91,139 @@ textarea:focus {
   border-radius: 8px;
   //min-width: 100px;
 }
+
+
+//cssfilter
+.user-page-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.filter-card {
+  position: relative;
+  flex: 1;
+  padding: 20px 16px 16px;
+  background: #fff;
+  //border: 1px solid #91caff;
+  border-radius: 8px;
+}
+
+.filter-title {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  padding: 0 8px;
+  background: #fff;
+  color: #1677ff;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-form nz-form-item {
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+.filter-form input,
+.filter-form nz-select {
+  width: 220px;
+}
+
+.btn-add-user {
+  height: 40px;
+  min-width: 140px;
+}
+@media (max-width: 768px) {
+  .user-page-header {
+    flex-direction: column;
+  }
+
+  .filter-card {
+    width: 100%;
+  }
+
+  .btn-add-user {
+    width: 100%;
+  }
+
+  .filter-form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-form nz-form-item,
+  .filter-form input,
+  .filter-form nz-select {
+    width: 100%;
+  }
+
+  .filter-form button {
+    width: 100%;
+  }
+}
+
+//cssmobile card
+.user-list-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.user-card {
+  border-radius: 12px;
+}
+
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.user-code {
+  font-size: 13px;
+  color: #8c8c8c;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.user-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.user-info span {
+  color: #8c8c8c;
+}
+
+.action-group {
+  display: flex;
+  gap: 8px;
+}
+
+.action-group button {
+  flex: 1;
+}

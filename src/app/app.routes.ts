@@ -18,6 +18,7 @@ import { TiepNhanNghiPhep } from './tiep-nhan-nghi-phep/tiep-nhan-nghi-phep';
 import { CheckInOut } from './check-in-out/check-in-out';
 import { RegisForLunch } from './regis-for-lunch/regis-for-lunch';
 import { DiemDanhAnTrua } from './diem-danh-an-trua/diem-danh-an-trua';
+import { QuanLyDanhMuc } from './quan-ly-danh-muc/quan-ly-danh-muc';
 export const routes: Routes = [
   {
     path: 'home',
@@ -89,6 +90,10 @@ export const routes: Routes = [
       {
         path: 'diemdanhantrua',
         component: DiemDanhAnTrua,
+      },
+      {
+        path: 'quanlydanhmuc',
+        component: QuanLyDanhMuc,
       },
     ],
   },

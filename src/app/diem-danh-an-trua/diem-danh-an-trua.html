@@ -47,7 +47,8 @@
   </div>
 </div>
 
-<nz-table *ngIf="!isMobile" [nzData]="listData()" nzBordered [nzPageSize]="20">
+<nz-table *ngIf="!isMobile" [nzData]="listData()" nzBordered
+  [nzShowPagination]="false">
   <thead>
     <tr>
       <th width="60">STT</th>
@@ -63,7 +64,7 @@
   <tbody>
     <tr *ngFor="let item of listData(); let i = index">
       <td>
-        {{ i + 1 }}
+        {{ (pageIndex() - 1) * pageSize() + i + 1 }}
       </td>
       <td>
         <label nz-checkbox [nzDisabled]="item.status == 'Đã check' || item.status == 'Không đăng ký' "

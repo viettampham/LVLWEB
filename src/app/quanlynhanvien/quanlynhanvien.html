@@ -1,6 +1,6 @@
 <!-- <div class="text-md mb-5 relative"><span class="mark-header absolute top-0 left-0"></span> <span class="ml-2">DANH SÁCH NHÂN VIÊN</span></div> -->
 
-<div style="display: flex; justify-content: space-between; align-items: center;">
+<!-- <div style="display: flex; justify-content: space-between; align-items: center;">
   <div class="filter relative">
     <span class="absolute" style="top: -12px;left: 24px;background-color: white;padding: 0 4px;">Bộ lọc dữ liệu<nz-icon
         nzType="filter" nzTheme="outline" /></span>
@@ -39,18 +39,72 @@
 
         <nz-form-item>
           <nz-form-control>
-            <button nz-button nzType="primary"><nz-icon nzType="search" nzTheme="outline" />Tìm kiếm</button>
+            <button nz-button nzType="primary"><nz-icon nzType="search" nzTheme="outline" /></button>
           </nz-form-control>
         </nz-form-item>
       </form>
     </div>
   </div>
-  <button (click)="OpenModalAddUser()" nz-button nzType="primary"><nz-icon nzType="user-add" nzTheme="outline" />Thêm
-    mới</button>
+  <button (click)="OpenModalAddUser()" nz-button nzType="primary"><nz-icon nzType="user-add" nzTheme="outline" /></button>
+</div> -->
+
+<div class="user-page-header">
+  <div class="filter-card">
+    <div class="filter-title">
+      Bộ lọc dữ liệu
+      <nz-icon nzType="filter" nzTheme="outline"></nz-icon>
+    </div>
+
+    <form nz-form nzLayout="inline" [formGroup]="SearchForm" (ngSubmit)="SearchUser()" class="filter-form">
+      <nz-form-item>
+        <nz-form-control>
+          <input formControlName="fullName" nz-input placeholder="Họ tên" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <input formControlName="userName" nz-input placeholder="Tên đăng nhập" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-select (nzOpenChange)="SearchUser()" formControlName="phongBan">
+            <nz-option nzValue="" nzLabel="-- Tất cả phòng ban --" />
+            <nz-option *ngFor="let item of lstPhongBan()" nzValue="{{item.departmentName}}"
+              nzLabel="{{item.departmentName}}" />
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <nz-select (nzOpenChange)="SearchUser()" formControlName="status" nzPlaceHolder="-- Chọn trạng thái --">
+            <nz-option [nzValue]="null" nzLabel="Tất cả"></nz-option>
+            <nz-option [nzValue]="true" nzLabel="Đang hoạt động"></nz-option>
+            <nz-option [nzValue]="false" nzLabel="Không hoạt động"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-control>
+          <button nz-button nzType="primary">
+            <nz-icon nzType="search"></nz-icon>
+          </button>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </div>
+
+  <button nz-button nzType="primary" class="btn-add-user" (click)="OpenModalAddUser()">
+    <nz-icon nzType="user-add"></nz-icon>
+  </button>
 </div>
 
 
-<nz-table #basicTable [nzFrontPagination]="false" [nzData]="listOfData()" [nzScroll]="{ x: '2000px', y: '480px' }"
+<nz-table *ngIf="!isMobile" #basicTable [nzFrontPagination]="false" [nzData]="listOfData()" [nzScroll]="{ x: '2000px', y: '480px' }"
   class="mt-5">
   <thead>
     <tr>
@@ -105,6 +159,75 @@
     }
   </tbody>
 </nz-table>
+
+<div *ngIf="isMobile" class="user-list-mobile">
+  @for(data of listOfData(); track data.id; let i = $index){
+
+  <nz-card class="user-card">
+
+    <div class="user-header">
+      <div>
+        <div class="user-name">
+          {{data.fullName}}
+        </div>
+
+        <div class="user-code">
+          {{data.codeUser}}
+        </div>
+      </div>
+
+      <nz-tag [nzColor]="data.status ? 'success' : 'error'">
+        {{data.status ? 'Hoạt động' : 'Khóa'}}
+      </nz-tag>
+    </div>
+
+    <div class="user-info">
+      <div>
+        <span>User:</span>
+        <strong>{{data.userName}}</strong>
+      </div>
+
+      <div>
+        <span>Email:</span>
+        <strong>{{data.email}}</strong>
+      </div>
+
+      <div>
+        <span>SĐT:</span>
+        <strong>{{data.phoneNumber}}</strong>
+      </div>
+
+      <div>
+        <span>Phòng ban:</span>
+        <strong>{{data.phongBan}}</strong>
+      </div>
+
+      <div>
+        <span>CCCD:</span>
+        <strong>{{data.cccd}}</strong>
+      </div>
+    </div>
+
+    <div class="action-group">
+      <button nz-button nzType="primary" (click)="openModalConfigUser(data)">
+        <nz-icon nzType="edit"></nz-icon>
+      </button>
+
+      <button nz-button nzDanger nz-popconfirm nzPopconfirmTitle="Xác nhận xóa?" (nzOnConfirm)="confirmDelete(data.id)">
+        <nz-icon nzType="delete"></nz-icon>
+      </button>
+
+      <button nz-button nzType="default" (click)="changePassword(data)">
+        <nz-icon nzType="user-switch"></nz-icon>
+      </button>
+    </div>
+
+  </nz-card>
+
+  }
+</div>
+
+
 <nz-pagination [nzPageIndex]="pageIndex()" [nzTotal]="totalRecords()" [nzShowSizeChanger]="true"
   [nzPageSize]="pageSize()" [nzResponsive]="true" [nzPageSizeOptions]="[10, 20, 30, 50]"
   (nzPageIndexChange)="ChangePageIndex($event)" (nzPageSizeChange)="ChangePageSize($event)"
@@ -350,12 +473,13 @@
             </nz-form-item>
           </div>
 
-          
+
           <div nz-col nzSpan="6">
             <nz-form-item>
               <nz-form-label>Ngày nhận việc</nz-form-label>
               <nz-form-control nzErrorTip="Không hợp lệ">
-                <nz-date-picker style="width: 100%;" nzPlaceHolder="Chọn ngày" nzFormat="dd/MM/yyyy" formControlName="hireDate" />
+                <nz-date-picker style="width: 100%;" nzPlaceHolder="Chọn ngày" nzFormat="dd/MM/yyyy"
+                  formControlName="hireDate" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -382,7 +506,8 @@
             <nz-form-item>
               <nz-form-label>Ngày sinh</nz-form-label>
               <nz-form-control nzErrorTip="Ngày sinh không hợp lệ">
-                <nz-date-picker style="width: 100%;" nzPlaceHolder="Chọn ngày" nzFormat="dd/MM/yyyy" formControlName="dateOfBirth" />
+                <nz-date-picker style="width: 100%;" nzPlaceHolder="Chọn ngày" nzFormat="dd/MM/yyyy"
+                  formControlName="dateOfBirth" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -413,7 +538,8 @@
             <nz-form-item>
               <nz-form-label>Ngày cấp</nz-form-label>
               <nz-form-control nzErrorTip="Ngày cấp không hợp lệ">
-                <nz-date-picker style="width: 100%;" nzPlaceHolder="Chọn ngày" nzFormat="dd/MM/yyyy" formControlName="cccdDate" />
+                <nz-date-picker style="width: 100%;" nzPlaceHolder="Chọn ngày" nzFormat="dd/MM/yyyy"
+                  formControlName="cccdDate" />
               </nz-form-control>
             </nz-form-item>
           </div>

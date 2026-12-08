@@ -1,0 +1,72 @@
+<nz-tabs>
+    <nz-tab [nzTitle]="departmentTitle">
+        <ng-template #departmentTitle>
+            <nz-icon nzType="apartment" />
+            Quản lý phòng ban
+        </ng-template>
+        <nz-card nzBordered="false">
+            <div class="header-action">
+                <button nz-button nzType="primary" (click)="openModal()">
+                    <nz-icon nzType="plus"></nz-icon>
+                    Thêm phòng ban
+                </button>
+            </div>
+
+            <form nz-form [formGroup]="searchForm">
+                <div class="search-area">
+                    <nz-input-group nzPrefixIcon="search">
+                        <input nz-input formControlName="keyword" placeholder="Nhập tên phòng ban" />
+                    </nz-input-group>
+
+                    <button nz-button nzType="primary" (click)="search()">
+                        Tìm kiếm
+                    </button>
+                </div>
+            </form>
+
+            <nz-table [nzData]="listDepartment()" [nzFrontPagination]="false" [nzLoading]="loading()">
+                <thead>
+                    <tr>
+                        <th width="80px">STT</th>
+                        <th>Tên phòng ban</th>
+                        <th>Mã phòng ban</th>
+                        <th>Ngày tạo</th>
+                        <th width="120px">Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let item of listDepartment(); let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ item.departmentName }}</td>
+                        <td>{{ item.departmentCode }}</td>
+                        <td>{{ item.createDate | date:'dd/MM/yyyy' }}</td>
+                        <td>
+                            <a (click)="edit(item)">
+                                <nz-icon nzType="edit"></nz-icon>
+                            </a>
+                            <a nz-popconfirm nzPopconfirmTitle="Xóa phòng ban?" (nzOnConfirm)="delete(item.id)">
+                                <nz-icon nzType="delete"></nz-icon>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </nz-table>
+        </nz-card>
+    </nz-tab>
+    <nz-tab [nzTitle]="roleTitle">
+        <ng-template #roleTitle>
+            <nz-icon nzType="safety-certificate" />
+            Phân quyền
+        </ng-template>
+        Phân quyền
+    </nz-tab>
+    <nz-tab [nzTitle]="configTitle">
+        <ng-template #configTitle>
+            <nz-icon nzType="setting" />
+            Cấu hình
+        </ng-template>
+        Cấu hình
+    </nz-tab>
+</nz-tabs>

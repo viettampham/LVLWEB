@@ -26,6 +26,8 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { DepartmentResponse } from '../../model/Responsemodel/DepartmentResponse';
 import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { formatDate } from '@angular/common';
+import { NzCardModule } from 'ng-zorro-antd/card';
+import { NzTagModule } from 'ng-zorro-antd/tag';
 
 @Component({
   imports: [
@@ -52,7 +54,9 @@ import { formatDate } from '@angular/common';
     NzDatePickerModule,
     NzSelectModule,
     NzRadioModule,
-    NzSwitchModule
+    NzSwitchModule,
+    NzCardModule,
+    NzTagModule
   ],
   selector: 'app-quanlynhanvien',
   styleUrl: './quanlynhanvien.scss',
@@ -74,7 +78,7 @@ export class Quanlynhanvien implements OnInit {
   isShowModalAddUser = signal(false);
   isShowModalChangePassword = signal(false);
   formChangePassword: FormGroup;
-
+  isMobile = window.innerWidth < 768;
   constructor(
     private api: Api,
     private formBuilder: FormBuilder,
@@ -116,8 +120,8 @@ export class Quanlynhanvien implements OnInit {
       phongBan: ['', [Validators.required]],
       trangThai: ['', [Validators.required]],
       directManagerCode: [''],
-      cccdDate: ['',[Validators.required]],
-      cccdAddress: ['',[Validators.required]],
+      cccdDate: ['', [Validators.required]],
+      cccdAddress: ['', [Validators.required]],
     });
 
     this.AddForm = this.formBuilder.group({
@@ -134,9 +138,9 @@ export class Quanlynhanvien implements OnInit {
       phongBan: ['', [Validators.required]],
       password: ['', [Validators.required]],
       directManagerCode: [''],
-      cccdDate: ['',[Validators.required]],
-      cccdAddress: ['',[Validators.required]],
-      hireDate: ['',[Validators.required]],
+      cccdDate: ['', [Validators.required]],
+      cccdAddress: ['', [Validators.required]],
+      hireDate: ['', [Validators.required]],
     });
     this.SearchUser();
     this.GetDSRole();

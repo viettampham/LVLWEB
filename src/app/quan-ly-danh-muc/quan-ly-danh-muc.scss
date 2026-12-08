@@ -1,0 +1,19 @@
+.header-action {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.search-area {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search-area nz-input-group {
+  width: 320px;
+}
+
+::ng-deep .ant-table-wrapper {
+  margin-top: 8px;
+}
