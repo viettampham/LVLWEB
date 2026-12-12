@@ -1,0 +1,75 @@
+.document-container {
+  padding: 16px;
+}
+
+.page-header {
+  background: #fff;
+  margin-bottom: 16px;
+}
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  nz-input-group {
+    width: 320px;
+  }
+
+  nz-select {
+    width: 200px;
+  }
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+
+  ::ng-deep .ant-statistic {
+    background: #fff;
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+  }
+}
+
+.doc-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdf-icon {
+  font-size: 28px;
+  color: #ff4d4f;
+}
+
+.doc-name {
+  font-weight: 600;
+  color: #262626;
+}
+
+.doc-size {
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.action-group {
+  text-align: center;
+}
+
+::ng-deep .ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: 600;
+}
+
+::ng-deep .ant-card {
+  border-radius: 8px;
+}

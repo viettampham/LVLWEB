@@ -337,4 +337,29 @@ export class Api {
   getDataCountDiemDanhAnTrua=(req:any)=>{
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-data-count-regis-lunch`, req);
   }
+
+  AddDocumentCtpat=(req: any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/add-document-ctpat`, req); 
+  }
+
+  SearchDocumentCtpat=(req: any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/search-document`, req); 
+  }
+
+  UpdateDocument=(req: any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/update-document`, req); 
+  }
+
+  DeleteDocument=(id: number)=>{
+    return this.httpClient.delete<any>(`${environment.api_domain}/api/Audit/delete-document?id=${id}`); 
+  }
+
+  DowloadDocument = (pathDocument: string) => {
+  return this.httpClient.get(
+    `${environment.api_domain}/api/Audit/download-document?pathDocument=${encodeURIComponent(pathDocument)}`,
+    {
+      responseType: 'blob'
+    }
+  );
+}
 }

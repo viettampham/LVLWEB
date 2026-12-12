@@ -1,1 +1,257 @@
-<p>document-ctpat works!</p>
+<div class="document-container">
+    <!-- Filter -->
+    <nz-card class="filter-card">
+        <div class="filter-row">
+
+            <nz-input-group nzPrefixIcon="search">
+                <input nz-input [(ngModel)]="keyword" placeholder="Tìm kiếm tên tài liệu..." />
+            </nz-input-group>
+
+            <nz-select [(ngModel)]="phongban" nzPlaceHolder="Chọn phòng ban">
+                <nz-option nzValue="" nzLabel="--Chọn phòng ban" />
+                <nz-option *ngFor="let item of lstDepartment()" nzValue="{{ item.departmentName }}"
+                    nzLabel="{{ item.departmentName }}" />
+            </nz-select>
+
+            <button (click)="SearchData()" nz-button nzType="primary">
+                <span nz-icon nzType="search"></span>
+                Tìm kiếm
+            </button>
+
+            <button (click)="ShowModal()" nz-button nzType="primary" nzDanger>
+                <span nz-icon nzType="upload"></span>
+                Upload tài liệu
+            </button>
+
+        </div>
+    </nz-card>
+
+    <!-- Summary -->
+    <!-- <div class="summary-row">
+    <nz-statistic
+      nzTitle="Tổng tài liệu"
+      [nzValue]="125">
+    </nz-statistic>
+
+    <nz-statistic
+      nzTitle="Tài liệu hiệu lực"
+      [nzValue]="118">
+    </nz-statistic>
+
+    <nz-statistic
+      nzTitle="Hết hiệu lực"
+      [nzValue]="7">
+    </nz-statistic>
+  </div> -->
+
+    <!-- Table -->
+    <nz-card>
+        <nz-table #basicTable [nzData]="listDocument()" [nzFrontPagination]="false"  nzSize="middle">
+
+            <thead>
+                <tr>
+                    <th width="60px">STT</th>
+                    <th>Tên tài liệu</th>
+                    <th>Phòng ban</th>
+                    <th>Ngày cập nhật</th>
+                    <th>Người cập nhật</th>
+                    <th width="180px" nzAlign="center">Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let item of basicTable.data; let i=index">
+                    <td>{{ i + 1 }}</td>
+
+                    <td>
+                        <div class="doc-info">
+                            <span nz-icon nzType="file-pdf" nzTheme="fill" class="pdf-icon">
+                            </span>
+
+                            <div>
+                                <div class="doc-name">
+                                    {{ item.documentTitle }}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <nz-tag nzColor="blue">
+                            {{ item.department }}
+                        </nz-tag>
+                    </td>
+
+                    <td>
+                        {{ item.dateAdded | date:'dd/MM/yyyy HH:mm' }}
+                    </td>
+
+                    <td>
+                        {{ item.addedBy }}
+                    </td>
+
+                    <td class="action-group">
+
+                        <button nz-button nzType="link" nz-tooltip nzTooltipTitle="Xem">
+                            <span nz-icon nzType="eye"></span>
+                        </button>
+
+                        <button (click)="DowloadFile(item.pathDocument)" nz-button nzType="link" nz-tooltip
+                            nzTooltipTitle="Tải xuống">
+                            <span nz-icon nzType="download"></span>
+                        </button>
+
+                        <!-- <button nz-button nzType="link" nz-tooltip nzTooltipTitle="Sửa">
+                            <span nz-icon nzType="edit"></span>
+                        </button> -->
+
+                        <button nz-popconfirm nzPopconfirmTitle="Xác nhận xóa thông tin tài liệu?"
+                            (nzOnConfirm)="confirmDelete(item.id)" (nzOnCancel)="cancelDelete()" nz-button nzDanger
+                            nzType="link" nz-tooltip nzTooltipTitle="Xóa">
+                            <span nz-icon nzType="delete"></span>
+                        </button>
+
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+        
+        <nz-pagination [nzPageIndex]="pageIndex()" [nzTotal]="totalRecords()" [nzShowSizeChanger]="true"
+            [nzPageSize]="pageSize()" [nzResponsive]="true" [nzPageSizeOptions]="[10, 20, 30, 50]"
+            (nzPageIndexChange)="ChangePageIndex($event)" (nzPageSizeChange)="ChangePageSize($event)" />
+    </nz-card>
+</div>
+
+<nz-modal [(nzVisible)]="isVisible" nzTitle="Thêm tài liệu" [nzWidth]="800" (nzOnCancel)="handleCancel()"
+    (nzOnOk)="handleOk()">
+
+    <ng-container *nzModalContent>
+
+        <form nz-form [formGroup]="formAddDocument">
+            <div nz-row [nzGutter]="16">
+                <!-- Tên tài liệu -->
+                <div nz-col nzSpan="24">
+                    <nz-form-item>
+                        <nz-form-label [nzRequired]="true">
+                            Tên tài liệu
+                        </nz-form-label>
+                        <nz-form-control>
+                            <input nz-input formControlName="documentName" placeholder="Nhập tên tài liệu" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <!-- Phòng ban -->
+                <div nz-col nzSpan="12">
+                    <nz-form-item>
+                        <nz-form-label [nzRequired]="true">
+                            Phòng ban
+                        </nz-form-label>
+
+                        <nz-form-control>
+                            <nz-select formControlName="department" nzPlaceHolder="Chọn phòng ban">
+                                <nz-option nzValue="" nzLabel="--Chọn phòng ban" />
+                                <nz-option *ngFor="let item of lstDepartment()" nzValue="{{ item.departmentName }}"
+                                    nzLabel="{{ item.departmentName }}" />
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <!-- <div nz-col nzSpan="12">
+                    <nz-form-item>
+                        <nz-form-label>
+                            Phiên bản
+                        </nz-form-label>
+
+                        <nz-form-control>
+                            <input nz-input formControlName="version" placeholder="Ví dụ: 1.0" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div nz-col nzSpan="12">
+                    <nz-form-item>
+                        <nz-form-label>
+                            Ngày hiệu lực
+                        </nz-form-label>
+
+                        <nz-form-control>
+                            <nz-date-picker nzFormat="dd/MM/yyyy" formControlName="effectiveDate" style="width:100%">
+                            </nz-date-picker>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div nz-col nzSpan="12">
+                    <nz-form-item>
+                        <nz-form-label>
+                            Trạng thái
+                        </nz-form-label>
+
+                        <nz-form-control>
+
+                            <nz-select formControlName="status" nzPlaceHolder="Chọn trạng thái">
+
+                                <nz-option nzLabel="Hiệu lực" nzValue="ACTIVE">
+                                </nz-option>
+
+                                <nz-option nzLabel="Hết hiệu lực" nzValue="INACTIVE">
+                                </nz-option>
+
+                            </nz-select>
+
+                        </nz-form-control>
+                    </nz-form-item>
+                </div> -->
+
+                <!-- Mô tả -->
+                <div nz-col nzSpan="24">
+                    <nz-form-item>
+                        <nz-form-label>
+                            Mô tả
+                        </nz-form-label>
+                        <nz-form-control>
+                            <textarea nz-input rows="4" formControlName="note"
+                                placeholder="Nhập mô tả tài liệu"></textarea>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <!-- Upload -->
+                <div nz-col nzSpan="24">
+                    <nz-form-item>
+                        <nz-form-label [nzRequired]="true">
+                            Tệp đính kèm
+                        </nz-form-label>
+
+                        <nz-form-control>
+
+                            <nz-upload nzType="drag" [nzMultiple]="false" [nzBeforeUpload]="beforeUpload">
+
+                                <p class="ant-upload-drag-icon">
+                                    <span nz-icon nzType="inbox">
+                                    </span>
+                                </p>
+
+                                <p class="ant-upload-text">
+                                    Kéo thả file vào đây
+                                </p>
+
+                                <p class="ant-upload-hint">
+                                    Hỗ trợ PDF, DOC, DOCX, XLSX
+                                </p>
+
+                            </nz-upload>
+
+                        </nz-form-control>
+                    </nz-form-item>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </ng-container>
+</nz-modal>

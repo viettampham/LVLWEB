@@ -138,20 +138,19 @@ export class Dangkynghiphep implements OnInit {
   }
 
   onShiftChange(value: string) {
-    if (value === 'Nghỉ buổi sáng' || value === 'Nghỉ buổi chiều') {
+    if (value === 'Nghỉ buổi sáng' || value === 'Nghỉ buổi chiều' || value === "Nghỉ nửa ca") {
       this.leaveShift.set(false);
       this.FormRegisLeave.patchValue({
         totalDay: 0.5,
         toDate: this.FormRegisLeave.get('fromDate')?.value
       });
-
-    } else if (value === 'Nghỉ cả ngày') {
+    } else if (value === 'Nghỉ cả ngày' || value === "Nghỉ cả ca") {
       this.leaveShift.set(false);
       this.FormRegisLeave.patchValue({
         totalDay: 1,
         toDate: this.FormRegisLeave.get('fromDate')?.value
       });
-    } else if (value === 'Nghỉ dài ngày' || value === "Nghỉ cả ca" || value === "Nghỉ nửa ca") {
+    } else if (value === 'Nghỉ dài ngày') {
       this.leaveShift.set(true);
       this.calculateDays();
     }
