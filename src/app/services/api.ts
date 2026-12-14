@@ -297,11 +297,11 @@ export class Api {
   };
 
   SearchDuLieuChamCong = (req: any) => {
-    return this.httpClient.post<any>(`${environment.api_domain}/api/User/search-cham-cong`, req);
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-paging-attendance-logs`, req);
   };
 
   SyncChamCong = () => {
-    return this.httpClient.post<any>(`${environment.api_domain}/api/User/sync-cham-cong`, null);
+    return this.httpClient.post<any>(`${environment.api_domain}/api/User/sync-attendance-logs`, null);
   };
 
   GetpagingRegisForLunch = (req: any) => {
@@ -330,36 +330,42 @@ export class Api {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-regis-detail-by-id`, req);
   }
 
-  XacNhanAnTrua = (req: any) =>{
+  XacNhanAnTrua = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/xac-nhan-an-trua`, req);
   }
 
-  getDataCountDiemDanhAnTrua=(req:any)=>{
+  getDataCountDiemDanhAnTrua = (req: any) => {
     return this.httpClient.post<any>(`${environment.api_domain}/api/User/get-data-count-regis-lunch`, req);
   }
 
-  AddDocumentCtpat=(req: any)=>{
-    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/add-document-ctpat`, req); 
+  AddDocumentCtpat = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/add-document-ctpat`, req);
   }
 
-  SearchDocumentCtpat=(req: any)=>{
-    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/search-document`, req); 
+  SearchDocumentCtpat = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/search-document`, req);
   }
 
-  UpdateDocument=(req: any)=>{
-    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/update-document`, req); 
+  UpdateDocument = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Audit/update-document`, req);
   }
 
-  DeleteDocument=(id: number)=>{
-    return this.httpClient.delete<any>(`${environment.api_domain}/api/Audit/delete-document?id=${id}`); 
+  DeleteDocument = (id: number) => {
+    return this.httpClient.delete<any>(`${environment.api_domain}/api/Audit/delete-document?id=${id}`);
   }
 
   DowloadDocument = (pathDocument: string) => {
-  return this.httpClient.get(
-    `${environment.api_domain}/api/Audit/download-document?pathDocument=${encodeURIComponent(pathDocument)}`,
-    {
-      responseType: 'blob'
-    }
-  );
-}
+    return this.httpClient.get(
+      `${environment.api_domain}/api/Audit/download-document?pathDocument=${encodeURIComponent(pathDocument)}`,
+      {
+        responseType: 'blob'
+      }
+    );
+  }
+
+  GetThongKeChamCong=()=>{
+    return this.httpClient.get<any>(
+      `${environment.api_domain}/api/User/get-thong-ke-cham-cong`,
+    ); 
+  }
 }

@@ -13,7 +13,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
-
+import { formatDate } from '@angular/common';
 @Component({
   imports: [NzCardModule, NzDatePickerModule, NzSelectModule, NzIconModule,
     NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzButtonModule, ReactiveFormsModule, CommonModule,
@@ -24,12 +24,13 @@ import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 })
 export class CheckInOut implements OnInit {
   listData = signal<any[]>([]);
+  dataThongke: any;
 
   pageIndex = signal(1);
   pageSize = signal(10);
   totalRecords = signal(0);
   SearchForm: FormGroup;
-  constructor(private api:Api, private message: NzMessageService,private formBuilder: FormBuilder,) {
+  constructor(private api: Api, private message: NzMessageService, private formBuilder: FormBuilder,) {
     const today = new Date();
     const firstDayOfMonth = new Date(
       today.getFullYear(),
@@ -44,28 +45,47 @@ export class CheckInOut implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
+    await this.GetThongKeChamCong();
     await this.SearchData();
   }
 
-  SearchData(){
+  GetThongKeChamCong() {
+    this.api.GetThongKeChamCong().subscribe({
+      next: (res) => {
+        this.dataThongke = res.data;
+      }, error: (err) => {
+        this.message.create("error", err.message);
+      }
+    })
+  }
+
+  SearchData() {
     var req = {
       pageIndex: this.pageIndex(),
       pageSize: this.pageSize(),
-      code: this.SearchForm.controls['code'].value,
-      fromDate: this.SearchForm.controls['fromDate'].value,
-      toDate: this.SearchForm.controls['toDate'].value,
+      codeNV: this.SearchForm.controls['code'].value,
+      fromDate: formatDate(
+        this.SearchForm.controls['fromDate'].value,
+        'yyyy-MM-dd',
+        'en-US'
+      ),
+      toDate: formatDate(
+        this.SearchForm.controls['toDate'].value,
+        'yyyy-MM-dd',
+        'en-US'
+      ),
     };
     this.api.SearchDuLieuChamCong(req).subscribe({
-      next:(res)=>{
+      next: (res) => {
         this.message.create(res.status.toLowerCase(), "Lấy dữ liệu thành công");
-        if(res.status == "SUCCESS"){
+        if (res.status == "SUCCESS") {
           this.listData.set(res.data.data);
           this.totalRecords.set(res.data.totalRecords);
-        }else{
+        } else {
           this.listData.set([]);
           this.totalRecords.set(0);
         }
-      },error: (err)=>{
+      }, error: (err) => {
         this.message.error("Lấy dữ liệu thất bại");
         this.listData.set([]);
         this.totalRecords.set(0);
@@ -83,16 +103,16 @@ export class CheckInOut implements OnInit {
     this.SearchData();
   }
 
-  SyncData(){
+  SyncData() {
     console.log("SyncData");
     this.api.SyncChamCong().subscribe({
-      next:(res)=>{
-        if(res.success){
+      next: (res) => {
+        if (res.success) {
           this.message.create("success", "Đồng bộ dữ liệu thành công");
-        }else{
+        } else {
           this.message.error("Đồng bộ dữ liệu thất bại");
         }
-      },error: (err)=>{
+      }, error: (err) => {
         this.message.error("Đồng bộ dữ liệu thất bại");
       }
     })
