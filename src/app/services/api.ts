@@ -301,7 +301,7 @@ export class Api {
   };
 
   SyncChamCong = () => {
-    return this.httpClient.post<any>(`${environment.api_domain}/api/User/sync-attendance-logs`, null);
+    return this.httpClient.get<any>(`${environment.api_domain}/api/User/sync-attendance-logs`);
   };
 
   GetpagingRegisForLunch = (req: any) => {

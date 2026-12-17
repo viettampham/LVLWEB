@@ -14,6 +14,7 @@ import { CommonModule } from '@angular/common';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { formatDate } from '@angular/common';
+import { finalize } from 'rxjs';
 @Component({
   imports: [NzCardModule, NzDatePickerModule, NzSelectModule, NzIconModule,
     NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzButtonModule, ReactiveFormsModule, CommonModule,
@@ -27,9 +28,11 @@ export class CheckInOut implements OnInit {
   dataThongke: any;
 
   pageIndex = signal(1);
-  pageSize = signal(10);
+  pageSize = signal(20);
   totalRecords = signal(0);
   SearchForm: FormGroup;
+  readonly loadings = signal<boolean[]>([false, false]);
+
   constructor(private api: Api, private message: NzMessageService, private formBuilder: FormBuilder,) {
     const today = new Date();
     const firstDayOfMonth = new Date(
@@ -77,11 +80,12 @@ export class CheckInOut implements OnInit {
     };
     this.api.SearchDuLieuChamCong(req).subscribe({
       next: (res) => {
-        this.message.create(res.status.toLowerCase(), "Lấy dữ liệu thành công");
+        
         if (res.status == "SUCCESS") {
           this.listData.set(res.data.data);
           this.totalRecords.set(res.data.totalRecords);
         } else {
+          this.message.create(res.status.toLowerCase(), res.message);
           this.listData.set([]);
           this.totalRecords.set(0);
         }
@@ -103,12 +107,19 @@ export class CheckInOut implements OnInit {
     this.SearchData();
   }
 
-  SyncData() {
-    console.log("SyncData");
-    this.api.SyncChamCong().subscribe({
+  SyncData(index: number) {
+    this.loadings.update(loadings =>
+      loadings.map((item, i) => i === index)
+    );
+
+    this.api.SyncChamCong().pipe(finalize(() => {
+      this.loadings.update(loadings =>
+        loadings.map((item, i) => i === index ? false : item)
+      );
+    })).subscribe({
       next: (res) => {
-        if (res.success) {
-          this.message.create("success", "Đồng bộ dữ liệu thành công");
+        if (res.status == "SUCCESS") {
+          this.message.create("success", res.message);
         } else {
           this.message.error("Đồng bộ dữ liệu thất bại");
         }

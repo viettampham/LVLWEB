@@ -9,7 +9,7 @@
           Làm mới
         </button>
 
-        <button style="margin-left: 4px;" (click)="SyncData()" nz-button nzType="primary">
+        <button style="margin-left: 4px;" [nzLoading]="loadings()[0]" (click)="SyncData(0)" nz-button nzType="primary">
           <span nz-icon nzType="sync"></span>
           Đồng bộ dữ liệu
         </button>
@@ -54,7 +54,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Chấm công trong tháng</div>
-          <div class="number">{{dataThongke.countInMonth}}</div>
+          <div class="number">{{dataThongke?.countInMonth}}</div>
         </div>
         <div class="icon-box blue">
           <span nz-icon nzType="team" nzTheme="outline"></span>
@@ -67,7 +67,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Hôm nay</div>
-          <div class="number">{{dataThongke.countToDay}}</div>
+          <div class="number">{{dataThongke?.countToDay}}</div>
         </div>
         <div class="icon-box green">
           <span nz-icon nzType="calendar" nzTheme="outline"></span>
@@ -80,7 +80,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Đi muộn trong tháng</div>
-          <div class="number">{{dataThongke.countLateMonth}}</div>
+          <div class="number">{{dataThongke?.countLateMonth}}</div>
         </div>
         <div class="icon-box orange">
           <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
@@ -93,7 +93,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Đi muộn hôm nay</div>
-          <div class="number">{{dataThongke.countLateToDay}}</div>
+          <div class="number">{{dataThongke?.countLateToDay}}</div>
         </div>
         <div class="icon-box purple">
           <span nz-icon nzType="field-time" nzTheme="outline"></span>
@@ -106,11 +106,10 @@
   <!-- Table -->
 
   <nz-card>
-    <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()">
+    <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()" style="height: 440px; overflow: auto;">
       <thead>
         <tr>
           <th>STT</th>
-          <th>Mã NV</th>
           <th>EmployeeCode</th>
           <th>Họ tên</th>
           <th>Xác thực</th>
@@ -125,7 +124,6 @@
       <tbody>
         <tr *ngFor="let item of listData(); index as index">
           <td>{{ (pageIndex() - 1) * pageSize() + index + 1 }}</td>
-          <td>{{ item.codeUser }}</td>
           <td>{{ item.employeeCode }}</td>
           <td>{{ item.fullName }}</td>
           <td>
@@ -140,17 +138,10 @@
         </tr>
       </tbody>
     </nz-table>
-    <nz-pagination
-      [nzPageIndex]="pageIndex()"
-      [nzTotal]="totalRecords()"
-      [nzShowSizeChanger]="true"
-      [nzPageSize]="pageSize()"
-      [nzResponsive]="true"
-      [nzPageSizeOptions]="[10, 20, 30, 50]"
-      (nzPageIndexChange)="ChangePageIndex($event)"
-      (nzPageSizeChange)="ChangePageSize($event)"
-      [nzShowTotal]="totalTemplate"
-    />
+    <nz-pagination style="margin-top: 4px;" [nzPageIndex]="pageIndex()" [nzTotal]="totalRecords()"
+      [nzShowSizeChanger]="true" [nzPageSize]="pageSize()" [nzResponsive]="true" [nzPageSizeOptions]="[10, 20, 30, 50]"
+      (nzPageIndexChange)="ChangePageIndex($event)" (nzPageSizeChange)="ChangePageSize($event)"
+      [nzShowTotal]="totalTemplate" />
     <ng-template #totalTemplate let-total> Tổng số: {{ total }} bản ghi </ng-template>
   </nz-card>
 </div>
