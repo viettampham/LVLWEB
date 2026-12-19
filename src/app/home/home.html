@@ -9,7 +9,7 @@
         <nz-icon nzType="pie-chart" />
         <span>Dashboard</span>
       </li>
-      <li nz-menu-item>
+      <li style="display: none;" nz-menu-item>
         <nz-icon nzType="desktop" />
         <span>Màn hình khách</span>
       </li>
@@ -58,7 +58,7 @@
           </li>
         </ul>
       </li>
-      <li nz-submenu nzTitle="Ăn trưa" nzIcon="heart">
+      <li style="display: none;" nz-submenu nzTitle="Ăn trưa" nzIcon="heart">
         <ul>
           <li nz-menu-item (click)="onHandleGoTo('/home/regisforluch', 'Ăn trưa, Đăng ký huỷ ăn trưa')">
             Đăng ký huỷ ăn trưa
@@ -68,7 +68,7 @@
           </li>
         </ul>
       </li>
-      <li nz-submenu nzTitle="Audit" nzIcon="audit">
+      <li style="display: none;" nz-submenu nzTitle="Audit" nzIcon="audit">
         <ul>
           <!-- <li nz-menu-item (click)="onHandleGoTo('/home/dailycheck','Audit, Daily Check')">Audit Check</li> -->
           <li nz-menu-item (click)="onHandleGoTo('/home/mobilecheck', 'Audit, Mobile check')">
@@ -92,7 +92,7 @@
           </li>
         </ul>
       </li>
-      <li nz-submenu nzTitle="Công cụ" nzIcon="tool">
+      <li style="display: none;" nz-submenu nzTitle="Công cụ" nzIcon="tool">
         <ul>
           <li nz-menu-item (click)="onHandleGoTo('/home/demthungcarton', 'Công cụ, Đếm thùng carton')">
             Đếm thùng carton
@@ -105,7 +105,7 @@
           </li>
         </ul>
       </li>
-      <li nz-menu-item>
+      <li style="display: none;" nz-menu-item>
         <nz-icon nzType="file" />
         <span>Tài liệu tra cứu</span>
       </li>
@@ -153,7 +153,7 @@
                 <nz-icon class="absolute" style="right: 14px" nzType="logout" nzTheme="outline" />
               </div>
             </li>
-            <li nz-submenu nzTitle="sub menu">
+            <li style="display: none;" nz-submenu nzTitle="sub menu">
               <ul>
                 <li nz-menu-item>3rd menu item</li>
                 <li nz-menu-item>4th menu item</li>
@@ -167,7 +167,7 @@
       <nz-breadcrumb>
         <nz-breadcrumb-item *ngFor="let item of breacums">{{ item }}</nz-breadcrumb-item>
       </nz-breadcrumb>
-      <div class="inner-content" style="overflow: auto; height: calc(100vh - 90px); padding: 18px !important">
+      <div class="inner-content" style="overflow: auto; height: calc(100vh - 123px); padding: 18px !important">
         <router-outlet></router-outlet>
       </div>
     </nz-content>

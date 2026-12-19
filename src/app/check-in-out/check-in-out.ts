@@ -15,25 +15,34 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { formatDate } from '@angular/common';
 import { finalize } from 'rxjs';
+import { NzEmptyModule } from 'ng-zorro-antd/empty';
+import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 @Component({
   imports: [NzCardModule, NzDatePickerModule, NzSelectModule, NzIconModule,
     NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzButtonModule, ReactiveFormsModule, CommonModule,
-    NzDatePickerModule, NzSelectModule, NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzPaginationModule],
+    NzDatePickerModule, NzSelectModule, NzTableModule, NzTagModule, NzGridModule, NzInputModule, NzPaginationModule, NzEmptyModule],
   selector: 'app-check-in-out',
   styleUrl: './check-in-out.scss',
   templateUrl: './check-in-out.html',
 })
 export class CheckInOut implements OnInit {
   listData = signal<any[]>([]);
-  dataThongke: any;
+  dataThongke = signal<any>(null);
 
   pageIndex = signal(1);
   pageSize = signal(20);
   totalRecords = signal(0);
   SearchForm: FormGroup;
   readonly loadings = signal<boolean[]>([false, false]);
+  isMobile = window.innerWidth < 576;
+  CurrentUser: any = null;
 
-  constructor(private api: Api, private message: NzMessageService, private formBuilder: FormBuilder,) {
+  constructor(private api: Api,
+    private message: NzMessageService,
+    private formBuilder: FormBuilder,
+    private router: Router,
+    private authService: AuthService) {
     const today = new Date();
     const firstDayOfMonth = new Date(
       today.getFullYear(),
@@ -41,21 +50,49 @@ export class CheckInOut implements OnInit {
       1
     );
     this.SearchForm = this.formBuilder.group({
-      code: [''],
+      fullName: [''],
       fromDate: [firstDayOfMonth],
       toDate: [today],
     });
   }
 
   async ngOnInit(): Promise<void> {
-    await this.GetThongKeChamCong();
-    await this.SearchData();
+    const token = sessionStorage.getItem('token');
+    if (token) {
+      this.CurrentUser = this.parseJwt(token);
+      this.authService.setCurrentUser(this.parseJwt(token));
+      if (this.CurrentUser.RoleLevel > 3 && this.CurrentUser.PhongBan != "Hành chính nhân sự") {
+        this.SearchForm.patchValue({
+          fullName: this.CurrentUser.Fullname
+        })
+        this.SearchForm.get('fullName')?.disable();
+      }
+
+      await this.GetThongKeChamCong();
+      await this.SearchData();
+    } else {
+      this.router.navigate(['']);
+    }
+  }
+
+  parseJwt(token: string) {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split('')
+        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+        .join(''),
+    );
+
+    return JSON.parse(jsonPayload);
   }
 
   GetThongKeChamCong() {
     this.api.GetThongKeChamCong().subscribe({
       next: (res) => {
-        this.dataThongke = res.data;
+        this.dataThongke.set(res.data);
       }, error: (err) => {
         this.message.create("error", err.message);
       }
@@ -66,7 +103,7 @@ export class CheckInOut implements OnInit {
     var req = {
       pageIndex: this.pageIndex(),
       pageSize: this.pageSize(),
-      codeNV: this.SearchForm.controls['code'].value,
+      fullName: this.SearchForm.controls['fullName'].value,
       fromDate: formatDate(
         this.SearchForm.controls['fromDate'].value,
         'yyyy-MM-dd',
@@ -80,7 +117,7 @@ export class CheckInOut implements OnInit {
     };
     this.api.SearchDuLieuChamCong(req).subscribe({
       next: (res) => {
-        
+
         if (res.status == "SUCCESS") {
           this.listData.set(res.data.data);
           this.totalRecords.set(res.data.totalRecords);

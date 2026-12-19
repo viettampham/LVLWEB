@@ -2,59 +2,60 @@
   <!-- Header -->
   <div class="page-header">
     <div style="display: flex; justify-content: space-between; align-items: center">
-      <h2>Dữ liệu chấm công dựa trên máy chấm công</h2>
-      <div class="action-group">
-        <button nz-button nzType="default">
-          <span nz-icon nzType="reload"></span>
-          Làm mới
-        </button>
+      <!-- <h2>Dữ liệu chấm công dựa trên máy chấm công</h2> -->
 
-        <button style="margin-left: 4px;" [nzLoading]="loadings()[0]" (click)="SyncData(0)" nz-button nzType="primary">
-          <span nz-icon nzType="sync"></span>
-          Đồng bộ dữ liệu
-        </button>
-      </div>
     </div>
   </div>
 
   <!-- Filter -->
-  <nz-card nzTitle="Bộ lọc tìm kiếm" style="margin-top: 8px">
+  <nz-card nzTitle="Bộ lọc tìm kiếm" class="search-card">
     <form nz-form nzLayout="inline" [formGroup]="SearchForm" (ngSubmit)="SearchData()">
-      <div style="display: flex; gap: 16px; align-items: center">
+      <div class="search-filter">
+
         <nz-form-item>
           <nz-form-control>
-            <nz-date-picker nzFormat="dd/MM/yyyy" formControlName="fromDate" nzPlaceHolder="Từ ngày"> </nz-date-picker>
+            <nz-date-picker nzFormat="dd/MM/yyyy" formControlName="fromDate" nzPlaceHolder="Từ ngày">
+            </nz-date-picker>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-control>
-            <nz-date-picker nzFormat="dd/MM/yyyy" formControlName="toDate" nzPlaceHolder="Đến ngày"> </nz-date-picker>
+            <nz-date-picker nzFormat="dd/MM/yyyy" formControlName="toDate" nzPlaceHolder="Đến ngày">
+            </nz-date-picker>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-control>
-            <input nz-input formControlName="code" placeholder="Mã nhân viên" />
+            <input nz-input formControlName="fullName" placeholder="Họ tên nhân viên" />
           </nz-form-control>
         </nz-form-item>
 
-        <button nz-button nzType="primary" type="submit">
+        <button nz-button nzType="primary" type="submit" class="search-btn">
           <span nz-icon nzType="search"></span>
           Tìm kiếm
         </button>
+
+        <button *ngIf="CurrentUser?.PhongBan == 'Hành chính nhân sự' ||CurrentUser?.RoleLevel <=3" style="background-color: #5098e1;" class="" [nzLoading]="loadings()[0]" (click)="SyncData(0)" nz-button
+          nzType="primary">
+          <span nz-icon nzType="sync"></span>
+          Đồng bộ dữ liệu
+        </button>
+
       </div>
     </form>
   </nz-card>
 
+
   <!-- Statistic -->
 
-  <div class="summary-row">
+  <div class="summary-row" *ngIf="CurrentUser.RoleLevel <= 3 || CurrentUser.PhongBan == 'Hành chính nhân sự'">
     <nz-card class="summary-card">
       <div class="summary-content">
         <div>
           <div class="label">Chấm công trong tháng</div>
-          <div class="number">{{dataThongke?.countInMonth}}</div>
+          <div class="number">{{dataThongke()?.countInMonth}}</div>
         </div>
         <div class="icon-box blue">
           <span nz-icon nzType="team" nzTheme="outline"></span>
@@ -67,7 +68,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Hôm nay</div>
-          <div class="number">{{dataThongke?.countToDay}}</div>
+          <div class="number">{{dataThongke()?.countToDay}}</div>
         </div>
         <div class="icon-box green">
           <span nz-icon nzType="calendar" nzTheme="outline"></span>
@@ -80,7 +81,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Đi muộn trong tháng</div>
-          <div class="number">{{dataThongke?.countLateMonth}}</div>
+          <div class="number">{{dataThongke()?.countLateMonth}}</div>
         </div>
         <div class="icon-box orange">
           <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
@@ -93,7 +94,7 @@
       <div class="summary-content">
         <div>
           <div class="label">Đi muộn hôm nay</div>
-          <div class="number">{{dataThongke?.countLateToDay}}</div>
+          <div class="number">{{dataThongke()?.countLateToDay}}</div>
         </div>
         <div class="icon-box purple">
           <span nz-icon nzType="field-time" nzTheme="outline"></span>
@@ -106,7 +107,7 @@
   <!-- Table -->
 
   <nz-card>
-    <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()" style="height: 440px; overflow: auto;">
+    <!-- <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()" style="height: 440px; overflow: auto;">
       <thead>
         <tr>
           <th>STT</th>
@@ -115,7 +116,6 @@
           <th>Xác thực</th>
           <th>Thời gian</th>
           <th>Loại</th>
-          <th>Nguồn</th>
           <th>Máy</th>
           <th>WorkCode</th>
         </tr>
@@ -132,12 +132,122 @@
           </td>
           <td>{{ item.checkTime | date:'dd/MM/yyyy HH:mm:ss' }}</td>
           <td>{{ item.inOutMode }}</td>
-          <td>{{ item.machineIp }}</td>
           <td>{{ item.machineNumber }}</td>
           <td>{{ item.workCode }}</td>
         </tr>
       </tbody>
-    </nz-table>
+    </nz-table> -->
+
+    <!-- GIAO DIỆN LAPTOP -->
+    <div *ngIf="!isMobile" class="desktop-view">
+      <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()" class="attendance-table">
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>EmployeeCode</th>
+            <th>Họ tên</th>
+            <th>Xác thực</th>
+            <th>Thời gian</th>
+            <th>Loại</th>
+            <th>Máy</th>
+            <th>WorkCode</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of listData(); index as index">
+            <td>{{ (pageIndex() - 1) * pageSize() + index + 1 }}</td>
+            <td>{{ item.employeeCode }}</td>
+            <td>{{ item.fullName }}</td>
+            <td>
+              <nz-tag *ngIf="item.verifyMode == '1'" nzColor="green">
+                Vân tay
+              </nz-tag>
+              <nz-tag *ngIf="item.verifyMode == '2'" nzColor="blue">
+                Thẻ từ
+              </nz-tag>
+            </td>
+            <td>{{ item.checkTime | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+            <td>{{ item.inOutMode }}</td>
+            <td>{{ item.machineNumber }}</td>
+            <td>{{ item.workCode }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </div>
+
+
+    <!-- GIAO DIỆN MOBILE -->
+    <div *ngIf="isMobile" class="mobile-view">
+
+      <div class="attendance-card" *ngFor="let item of listData(); index as index">
+
+        <!-- HEADER -->
+        <div class="attendance-header">
+          <div class="employee-info">
+            <div class="employee-name">
+              {{ item.fullName }}
+            </div>
+
+            <div class="employee-code">
+              {{ item.employeeCode }}
+            </div>
+          </div>
+
+          <span class="attendance-index">
+            #{{ (pageIndex() - 1) * pageSize() + index + 1 }}
+          </span>
+        </div>
+
+        <!-- THỜI GIAN CHẤM CÔNG -->
+        <div class="attendance-time">
+          <span nz-icon nzType="clock-circle"></span>
+          {{ item.checkTime | date:'dd/MM/yyyy HH:mm:ss' }}
+        </div>
+
+        <!-- THÔNG TIN CHI TIẾT -->
+        <div class="attendance-details">
+
+          <div class="detail-item">
+            <span class="detail-label">Xác thực</span>
+
+            <span>
+              <nz-tag *ngIf="item.verifyMode == '1'" nzColor="green">
+                Vân tay
+              </nz-tag>
+
+              <nz-tag *ngIf="item.verifyMode == '2'" nzColor="blue">
+                Thẻ từ
+              </nz-tag>
+            </span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Loại</span>
+            <span>{{ item.inOutMode }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Máy</span>
+            <span>{{ item.machineNumber }}</span>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">WorkCode</span>
+            <span>{{ item.workCode }}</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <nz-empty *ngIf="listData().length === 0" nzNotFoundContent="Không có dữ liệu chấm công">
+      </nz-empty>
+
+    </div>
+
+
+
     <nz-pagination style="margin-top: 4px;" [nzPageIndex]="pageIndex()" [nzTotal]="totalRecords()"
       [nzShowSizeChanger]="true" [nzPageSize]="pageSize()" [nzResponsive]="true" [nzPageSizeOptions]="[10, 20, 30, 50]"
       (nzPageIndexChange)="ChangePageIndex($event)" (nzPageSizeChange)="ChangePageSize($event)"
