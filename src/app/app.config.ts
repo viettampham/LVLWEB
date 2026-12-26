@@ -1,19 +1,41 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  LOCALE_ID,
+  provideBrowserGlobalErrorListeners
+} from '@angular/core';
+
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
-//import { provideClientHydration } from '@angular/platform-browser';
-import { en_US, provideNzI18n } from 'ng-zorro-antd/i18n';
+
+import {
+  provideNzI18n,
+  vi_VN,
+  NZ_DATE_LOCALE
+} from 'ng-zorro-antd/i18n';
+
 import { registerLocaleData } from '@angular/common';
-import en from '@angular/common/locales/en';
+import vi from '@angular/common/locales/vi';
+
+import { vi as viDateFns } from 'date-fns/locale';
 import { provideNzDateFnsAdapter } from 'ng-zorro-antd/core/time';
-registerLocaleData(en);
+
+registerLocaleData(vi);
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    //provideClientHydration(),
-    provideNzI18n(en_US),
+
+    // Ngôn ngữ NG-ZORRO
+    provideNzI18n(vi_VN),
+
+    // Ngôn ngữ Angular
+    { provide: LOCALE_ID, useValue: 'vi-VN' },
+
+    // Ngôn ngữ date-fns
+    { provide: NZ_DATE_LOCALE, useValue: viDateFns },
+
+    // Date adapter
     provideNzDateFnsAdapter(),
   ],
 };

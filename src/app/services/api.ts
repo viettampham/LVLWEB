@@ -363,9 +363,26 @@ export class Api {
     );
   }
 
-  GetThongKeChamCong=()=>{
+  GetThongKeChamCong = () => {
     return this.httpClient.get<any>(
       `${environment.api_domain}/api/User/get-thong-ke-cham-cong`,
-    ); 
+    );
+  }
+
+  GetNotification = (codeuser: string) => {
+    return this.httpClient.get<any>(
+      `${environment.api_domain}/api/LeaveRequest/get-notification?codeuser=${codeuser}`,
+    );
+  }
+
+  MarkRead = (req: any) => {
+    return this.httpClient.post<any>(`${environment.api_domain}/api/LeaveRequest/mark-read`, req);
+  }
+  GetDsNotification = (codeuser: string) => {
+    return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/get-ds-notification?codeuser=${codeuser}`);
+  }
+
+  MarkNotificationRead=(id: number)=>{
+    return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/mark-notification-reader?id=${id}`);
   }
 }

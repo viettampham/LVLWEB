@@ -60,7 +60,6 @@ export class ReportLeave implements OnInit {
     this.api.ReportLeaveDashboard(req).subscribe({
       next: (res) => {
         this.dataDashBoard.set(res.data);
-        console.log(this.dataDashBoard());
       }, error: (err) => {
         this.message.create("error", err.message);
       }

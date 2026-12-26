@@ -33,7 +33,7 @@
           </li>
         </ul>
       </li>
-      <li nz-submenu nzTitle="Nghỉ phép" nzIcon="partition">
+      <!-- <li nz-submenu nzTitle="Nghỉ phép" nzIcon="partition">
         <ul>
           <li nz-menu-item (click)="onHandleGoTo('/home/dangkinghiphep', 'Nghỉ phép, Đăng ký nghỉ phép')">
             Đăng ký nghỉ phép
@@ -48,6 +48,46 @@
           <li nz-menu-item *ngIf="CurrentUser?.PhongBan == 'Hành chính nhân sự'"
             (click)="onHandleGoTo('/home/tiepnhannghiphep', 'Nghỉ phép, Tiếp nhận nghỉ phép')">
             Tiếp nhận nghỉ phép
+          </li>
+        </ul>
+      </li> -->
+      <ng-template #nghiPhepTitle>
+        <div class="menu-parent-title">
+          <span>Nghỉ phép</span>
+          <nz-badge [nzCount]="tongSoLuongNghiPhep()" [nzOverflowCount]="99" nzSize="small">
+          </nz-badge>
+        </div>
+      </ng-template>
+      <li nz-submenu [nzTitle]="nghiPhepTitle" nzIcon="partition">
+        <ul>
+          <li nz-menu-item (click)="onHandleGoTo('/home/dangkinghiphep', 'Nghỉ phép,Đăng ký nghỉ phép')">
+            Đăng ký nghỉ phép
+          </li>
+
+          <li nz-menu-item (click)="onHandleGoTo('/home/danhsachphieu', 'Nghỉ phép,Danh sách phiếu')">
+            <div style="position: relative;" class="menu-item-content">
+              <nz-badge style="position: absolute; top:4px; right: 12px;" [nzCount]="soLuongDanhSach()" nzSize="small"
+                [nzOverflowCount]="99"></nz-badge>
+              <span>Danh sách phiếu</span>
+            </div>
+          </li>
+
+          <li nz-menu-item *ngIf="CurrentUser?.RoleLevel <= 4"
+            (click)="onHandleGoTo('/home/pheduyetnghiphep', 'Nghỉ phép,Phê duyệt nghỉ phép')">
+            <div style="position: relative;" class="menu-item-content">
+              <nz-badge style="position: absolute; top:4px; right: 8px;" [nzCount]="soLuongChoDuyet()"
+                [nzOverflowCount]="99" nzSize="small"></nz-badge>
+              <span>Phê duyệt nghỉ phép</span>
+            </div>
+          </li>
+
+          <li nz-menu-item *ngIf="CurrentUser?.PhongBan == 'Hành chính nhân sự'"
+            (click)="onHandleGoTo('/home/tiepnhannghiphep', 'Nghỉ phép,Tiếp nhận nghỉ phép')">
+            <div style="position: relative;" class="menu-item-content">
+              <nz-badge style="position: absolute; top:4px; right: 12px;" [nzCount]="soLuongChoTiepNhan()"
+                [nzOverflowCount]="99" nzSize="small"></nz-badge>
+              <span>Tiếp nhận nghỉ phép</span>
+            </div>
           </li>
         </ul>
       </li>
@@ -123,7 +163,53 @@
       <div>
         <span class="md: text-md lg:text-lg" style="margin: 0">HỆ THỐNG LIÊN VIỆT - LOGISTICS</span>
       </div>
-      <div class="user-group">
+      <div class="user-group" style="display: flex; justify-content: center; align-items: center;">
+        <button nz-button nzType="text" nz-popover nzPopoverTitle="Thông báo" [(nzPopoverVisible)]="visibleNotification"
+          (nzPopoverVisibleChange)="change($event)" nzPopoverTrigger="click" [nzPopoverContent]="contentTemplate"
+          nzPopoverPlacement="bottomRight" nzPopoverOverlayClassName="notification-popover" class="notification-button">
+          <nz-badge [nzCount]="tongSoLuongNghiPhep()" [nzOverflowCount]="99">
+            <nz-icon nzType="bell" nzTheme="outline" class="bell-icon" />
+          </nz-badge>
+        </button>
+
+        <ng-template #contentTemplate>
+          <div class="notification-container">
+
+            <!-- Danh sách thông báo -->
+            <div class="notification-list">
+
+              @for (item of dataNotification(); track item.id) {
+              <div class="notification-item" [class.unread]="!item.isRead" (click)="handleMarkNotificationRead(item.id)">
+                <div class="notification-avatar">
+                  <nz-icon nzType="file-text" nzTheme="outline" />
+                </div>
+
+                <div class="notification-content">
+                  <div class="notification-message">
+                    {{ item.messageText }}
+                  </div>
+
+                  <div class="notification-time">
+                    <nz-icon nzType="clock-circle" />
+                    {{ item.timeNotice | date:'dd/MM/yyyy HH:mm' }}
+                  </div>
+                </div>
+
+                @if (!item.isRead) {
+                <span class="unread-dot"></span>
+                }
+              </div>
+              } @empty {
+              <div class="notification-empty">
+                <nz-icon nzType="bell" />
+                <p>Không có thông báo nào</p>
+              </div>
+              }
+            </div>
+          </div>
+        </ng-template>
+
+
         <a class="flex" style="display: flex; justify-content: center; align-items: center;" nz-dropdown
           nzTrigger="click" [nzDropdownMenu]="menu">
           <nz-avatar style="width: 46px; height: 46px" nzIcon="user"

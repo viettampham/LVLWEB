@@ -21,6 +21,10 @@ import { NzInputModule } from 'ng-zorro-antd/input';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Api } from '../services/api';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
+import { NzPopoverModule } from 'ng-zorro-antd/popover';
+import { subscribe } from 'diagnostics_channel';
+
 
 @Component({
   imports: [
@@ -40,9 +44,11 @@ import { NzMessageService } from 'ng-zorro-antd/message';
     NzAvatarModule,
     NzDropdownModule,
     NzModalModule,
+    NzPopoverModule,
     NzFormModule,
     NzInputModule,
     ReactiveFormsModule,
+    NzBadgeModule
   ],
   selector: 'app-home',
   styleUrl: './home.scss',
@@ -55,6 +61,15 @@ export class Home implements OnInit {
   isShowModalChangePassword = signal(false);
   formChangePassword: FormGroup;
   isCollapsed = signal(true);
+  soLuongDanhSach = signal(0);
+  soLuongChoDuyet = signal(0);
+  soLuongChoTiepNhan = signal(0);
+  tongSoLuongNghiPhep = signal(0);
+  dataNotification = signal<any[]>([]);
+  visibleNotification = signal(false);
+  totalCountNotification = signal(0);
+
+
   constructor(
     private router: Router,
     private authService: AuthService,
@@ -75,10 +90,59 @@ export class Home implements OnInit {
     if (token) {
       this.CurrentUser = this.parseJwt(token);
       this.authService.setCurrentUser(this.parseJwt(token));
+      this.Getnotification();
+      this.GetDsNotification();
     } else {
       this.router.navigate(['']);
     }
     // console.log('CurrentUser', this.CurrentUser);
+  }
+
+  clickMe(): void {
+    this.visibleNotification.set(false);
+  }
+
+  change(value: boolean): void {
+    console.log(value);
+  }
+
+  markAllAsRead() {
+
+  }
+
+  handleMarkNotificationRead(id: number) {
+    console.log(id);
+    this.api.MarkNotificationRead(id).subscribe(res => {
+      if (res.status == "SUCCESS") {
+        this.GetDsNotification();
+      }
+    });
+  }
+
+  Getnotification() {
+    this.api.GetNotification(this.CurrentUser.CodeUser).subscribe({
+      next: (res) => {
+        if (res.status === "SUCCESS") {
+          const data = res.listData ?? [];
+          this.soLuongDanhSach.set(
+            data.filter((x: any) =>
+              x.menuName === "Danh sách phiếu"
+            ).length
+          );
+          this.soLuongChoDuyet.set(
+            data.filter((x: any) =>
+              x.menuName === "Phê duyệt nghỉ phép"
+            ).length
+          );
+          this.soLuongChoTiepNhan.set(
+            data.filter((x: any) =>
+              x.menuName === "Tiếp nhận nghỉ phép"
+            ).length
+          );
+          this.tongSoLuongNghiPhep.set(this.soLuongDanhSach() + this.soLuongChoDuyet() + this.soLuongChoTiepNhan());
+        }
+      }
+    });
   }
 
   handleLogOut() {
@@ -93,10 +157,22 @@ export class Home implements OnInit {
   onHandleGoTo(routerlink: string, breacum: string) {
     if (window.innerWidth < 992) {
       this.isCollapsed.set(true);
-      console.log(this.isCollapsed());
     }
-    this.router.navigate([routerlink]);
+
     this.breacums = breacum.split(',');
+
+    var req = {
+      codeUser: this.CurrentUser.CodeUser,
+      menuName: this.breacums[1]
+    };
+    console.log(req);
+
+    this.api.MarkRead(req).subscribe(res => {
+      if (res.status == "SUCCESS") {
+        this.Getnotification();
+      }
+    })
+    this.router.navigate([routerlink]);
   }
 
   parseJwt(token: string) {
@@ -138,5 +214,20 @@ export class Home implements OnInit {
         this.message.create('error', err.message);
       },
     });
+  }
+
+  GetDsNotification() {
+    this.api.GetDsNotification(this.CurrentUser.CodeUser).subscribe(res => {
+      if (res.status == "SUCCESS") {
+        this.dataNotification.set(res.listData);
+
+        this.totalCountNotification.set(
+          res.listData.filter((x: any) =>
+            x.isRead === false
+          ).length
+        );
+        this.Getnotification();
+      }
+    })
   }
 }

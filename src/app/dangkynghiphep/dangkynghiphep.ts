@@ -20,11 +20,12 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzStepsModule } from 'ng-zorro-antd/steps';
 import { NzTimelineItemComponent, NzTimelineComponent } from 'ng-zorro-antd/timeline';
 import { NzSkeletonModule } from 'ng-zorro-antd/skeleton';
+import { NzCalendarMode, NzCalendarModule } from 'ng-zorro-antd/calendar';
 
 @Component({
   imports: [NzTabsModule, NzIconModule, NzSelectModule,
     NzDatePickerModule, NzCardModule, NzInputModule,
-    NzButtonModule, CommonModule, ReactiveFormsModule, NzSkeletonModule,
+    NzButtonModule, CommonModule, ReactiveFormsModule, NzSkeletonModule, NzCalendarModule,
     NzFormModule, NzResultModule, NzTagModule, NzModalModule, NzStepsModule, NzTimelineItemComponent, NzTimelineComponent],
   selector: 'app-dangkynghiphep',
   styleUrl: './dangkynghiphep.scss',
@@ -116,12 +117,12 @@ export class Dangkynghiphep implements OnInit {
     this.GetpendingAsignee();
   }
 
-  GetInforLeaveUser(){
+  GetInforLeaveUser() {
     this.api.GetInfoLeaveUser(this.CurrentUser.CodeUser).subscribe({
-      next: (res)=>{
+      next: (res) => {
         this.inforLeaveUser.set(res.data);
-      },error: (err)=>{
-        this.message.create("error",err.message);
+      }, error: (err) => {
+        this.message.create("error", err.message);
       }
     })
   }
@@ -327,26 +328,26 @@ export class Dangkynghiphep implements OnInit {
     })
   }
 
-  GetpendingAsignee(){
-    if(this.leaveItem() == null){
-      this.currentStep.set(0); 
-    }else{
+  GetpendingAsignee() {
+    if (this.leaveItem() == null) {
+      this.currentStep.set(0);
+    } else {
       this.currentStep.set(this.leaveItem().currentStep);
     }
     this.api.GetpendingAsignee(this.CurrentUser.CodeUser).subscribe({
-      next:(res)=>{
+      next: (res) => {
         this.ListPendingAsignee.set(res.listData);
-      }, error: (err)=>{
+      }, error: (err) => {
         this.message.create("error", err.message);
       }
     })
   }
 
-  GetAsignee(){
+  GetAsignee() {
     this.api.GetAssigneDepart(this.CurrentUser.CodeUser).subscribe({
-      next:(res)=>{
+      next: (res) => {
         this.ListAssignee.set(res.listData);
-      }, error: (err)=>{
+      }, error: (err) => {
         this.message.create("error", err.message);
       }
     })
@@ -356,6 +357,38 @@ export class Dangkynghiphep implements OnInit {
     console.log(routerlink);
     this.router.navigate([routerlink]);
     // this.breacums = breacum.split(',');
+  }
+
+  selectedDates: Date[] = [];
+
+  toggleDate(date: Date): void {
+    const index = this.selectedDates.findIndex(
+      d => this.isSameDay(d, date)
+    );
+
+    if (index >= 0) {
+      // Đã chọn thì bỏ chọn
+      this.selectedDates.splice(index, 1);
+    } else {
+      // Chưa chọn thì thêm vào
+      this.selectedDates.push(date);
+    }
+
+    this.selectedDates = [...this.selectedDates];
+
+    console.log('Danh sách ngày:', this.selectedDates);
+  }
+
+  isSelected(date: Date): boolean {
+    return this.selectedDates.some(d => this.isSameDay(d, date));
+  }
+
+  isSameDay(a: Date, b: Date): boolean {
+    return (
+      a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate()
+    );
   }
 
 }
