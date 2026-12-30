@@ -1,4 +1,4 @@
-<div class="layout" style="height: 100%;overflow: auto;">
+<div class="layout" style="height: 100%;overflow: auto; padding: 12px;">
     <div class="seach-comp">
         <form nz-form nzLayout="inline" [formGroup]="searchForm" (ngSubmit)="handleGetPaging()">
             <nz-form-item>
@@ -46,11 +46,26 @@
                     <nz-tag nzColor="geekblue">{{ item.typeShift }}</nz-tag>
                     <nz-tag nzColor="orange">{{ item.totalDays }} ngày</nz-tag>
                 </div>
+                <!-- <div class="date">
+                    {{item.dayLeaves}}
+                </div> -->
                 <div class="date">
-                    {{ item.fromDate | date:'dd/MM/yyyy' }}
-                    <ng-container *ngIf="item.totalDays > 1">
-                        → {{ item.toDate | date:'dd/MM/yyyy' }}
-                    </ng-container>
+                    <div class="date-label">
+                        <span nz-icon nzType="calendar" nzTheme="outline"></span>
+                        <span>Ngày đăng ký nghỉ:</span>
+                    </div>
+
+                    <div class="date-list">
+                        <span class="date-item" *ngFor="let date of getLeaveDates(item.dayLeaves).slice(0, 3)">
+                            {{ date }}
+                        </span>
+
+                        <span class="date-more" *ngIf="getLeaveDates(item.dayLeaves).length > 3" nz-tooltip
+                            [nzTooltipTitle]="getLeaveDates(item.dayLeaves).join(', ')"
+                            (click)="$event.stopPropagation()">
+                            +{{ getLeaveDates(item.dayLeaves).length - 3 }} ngày
+                        </span>
+                    </div>
                 </div>
                 <div class="reason">
                     {{ item.reason }}
@@ -84,15 +99,15 @@
             Xuất phiếu
         </button>
 
-        <button nz-button  (click)="handleCancel()">
+        <button nz-button (click)="handleCancel()">
             <nz-icon nzType="close"></nz-icon>
             Đóng
         </button>
 
-        <button *ngIf="itemLeave().status == 'Đăng ký số'" nz-button nzType="default">
+        <!-- <button *ngIf="itemLeave().status == 'Đăng ký số'" nz-button nzType="default">
             <nz-icon nzType="edit"></nz-icon>
             Sửa đơn
-        </button>
+        </button> -->
 
         <button *ngIf="itemLeave().status == 'Đăng ký số'" (click)="PhatHanhDon(itemLeave().code)" nz-button
             nzType="primary">
@@ -166,7 +181,7 @@
                             <p>{{ itemLeave().typeShift }}</p>
                         </div>
 
-                        <div>
+                        <!-- <div>
                             <label>Từ ngày</label>
                             <p>{{ itemLeave().fromDate | date:'dd/MM/yyyy' }}</p>
                         </div>
@@ -174,7 +189,7 @@
                         <div>
                             <label>Đến ngày</label>
                             <p>{{ itemLeave().toDate | date:'dd/MM/yyyy' }}</p>
-                        </div>
+                        </div> -->
 
                         <div>
                             <label>Tổng số ngày</label>
@@ -187,6 +202,24 @@
                             <p class="">
                                 {{ itemLeave().assignee }}
                             </p>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách ngày nghỉ -->
+                    <div class="leave-dates-section">
+                        <div class="leave-dates-title">
+                            <nz-icon nzType="calendar" nzTheme="outline"></nz-icon>
+                            <span>Ngày đăng ký nghỉ</span>
+                        </div>
+
+                        <div class="leave-dates-list">
+                            <span class="leave-date-tag" *ngFor="let date of getLeaveDates(itemLeave().dayLeaves)">
+                                {{ date }}
+                            </span>
+
+                            <span class="empty-date" *ngIf="getLeaveDates(itemLeave().dayLeaves).length === 0">
+                                Chưa có ngày nghỉ
+                            </span>
                         </div>
                     </div>
 

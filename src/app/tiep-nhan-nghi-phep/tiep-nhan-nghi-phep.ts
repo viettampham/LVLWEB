@@ -22,6 +22,7 @@ import { NzStepsModule } from 'ng-zorro-antd/steps';
 import { NzTimelineComponent, NzTimelineItemComponent } from 'ng-zorro-antd/timeline';
 import { finalize } from 'rxjs';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
+import { NzEmptyModule } from 'ng-zorro-antd/empty';
 
 @Component({
   imports: [
@@ -43,8 +44,9 @@ import { NzPaginationModule } from 'ng-zorro-antd/pagination';
     NzStepsModule,
     NzTimelineComponent,
     NzTimelineItemComponent,
-    NzPaginationModule
-  ],
+    NzPaginationModule,
+    NzEmptyModule
+],
   selector: 'app-tiep-nhan-nghi-phep',
   styleUrl: './tiep-nhan-nghi-phep.scss',
   templateUrl: './tiep-nhan-nghi-phep.html',
@@ -219,5 +221,14 @@ export class TiepNhanNghiPhep implements OnInit {
   ChangePageSize(pageSize: number) {
     this.pageSize.set(pageSize);
     this.loadData();
+  }
+
+  getLeaveDates(dayLeaves: string | null): string[] {
+    if (!dayLeaves) return [];
+
+    return dayLeaves
+      .split(',')
+      .map(x => x.trim())
+      .filter(x => x !== '');
   }
 }

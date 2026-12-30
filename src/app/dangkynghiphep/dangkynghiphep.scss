@@ -248,7 +248,7 @@
 @media (max-width: 768px) {
 
     .leave-page {
-        padding: 12px;
+        padding: 4px;
     }
 
     .employee-info {
@@ -305,6 +305,367 @@
     font-weight: 600;
 }
 
-.custom-date.selected-date:hover {
-    background: #096dd9;
+// .custom-date.selected-date:hover {
+//     background: #096dd9;
+// }
+
+/* Xóa màu xanh mặc định của NG-ZORRO */
+:host ::ng-deep .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
+    background: transparent !important;
+    color: inherit !important;
 }
+
+/* Xóa màu mặc định của ngày đang được chọn */
+:host ::ng-deep .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner::before {
+    background: transparent !important;
+}
+
+/* Ngày chưa chọn */
+.custom-date {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 28px;
+    width: 28px;
+    margin: auto;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Hover */
+.custom-date:hover {
+    background: #e6f7ff;
+}
+
+/* Chỉ tô xanh những ngày có trong selectedDates */
+:host ::ng-deep .custom-date.selected-date {
+    background: #1890ff !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+/* Hover ngày đã chọn */
+:host ::ng-deep .custom-date.selected-date:hover {
+    background: #096dd9 !important;
+}
+
+.custom-date.disabled-date {
+    color: #bfbfbf !important;
+    background: #f5f5f5 !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.custom-date.disabled-date:hover {
+    background: #f5f5f5 !important;
+}
+
+.date {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.date-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #64748b;
+    white-space: nowrap;
+    padding-top: 4px;
+}
+
+.date-label span[nz-icon] {
+    color: #1677ff;
+    font-size: 15px;
+}
+
+.date-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.date-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.date-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.date-more:hover {
+    background: #e2e8f0;
+}
+
+/* Responsive mobile */
+@media (max-width: 576px) {
+    .date {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .date-label {
+        padding-top: 0;
+    }
+
+    .date-list {
+        gap: 5px;
+    }
+
+    .date-item,
+    .date-more {
+        font-size: 11px;
+        padding: 3px 7px;
+    }
+}
+
+.leave-dates-section {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.leave-dates-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.leave-dates-title nz-icon {
+    color: #1677ff;
+    font-size: 16px;
+}
+
+.leave-dates-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.leave-date-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.empty-date {
+    color: #94a3b8;
+    font-size: 13px;
+    font-style: italic;
+}
+
+@media (max-width: 576px) {
+    .leave-dates-section {
+        padding: 12px;
+    }
+
+    .leave-dates-list {
+        gap: 6px;
+    }
+
+    .leave-date-tag {
+        padding: 5px 9px;
+        font-size: 12px;
+    }
+}
+.action-responsive {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.action-responsive button {
+  margin: 0;
+  min-width: 160px;
+  height: 40px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .action-responsive button {
+    flex: 1 1 calc(50% - 12px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .action-responsive {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-responsive button {
+    width: 100%;
+    flex: none;
+  }
+}
+/* Nội dung */
+.result-content {
+  background-color: white;
+  padding: 20px;
+}
+
+.result-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.result-title {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.sub-title {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.leave-code {
+  color: #0087ff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Trạng thái */
+.status-wrapper {
+  background-color: #f9f9f9;
+  padding: 20px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.status-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.status-tag {
+  font-size: 24px;
+  padding: 10px 12px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+/* Nhóm nút */
+.action-responsive {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: center;
+  gap: 12px;
+}
+
+.action-responsive button {
+  margin: 0;
+  height: 40px;
+  white-space: normal;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .action-responsive {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .action-responsive button {
+    width: 100%;
+  }
+
+  .result-title {
+    font-size: 20px;
+  }
+
+  .sub-title {
+    font-size: 16px;
+  }
+
+  .status-tag {
+    font-size: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .result-content {
+    padding: 12px;
+  }
+
+  .result-title {
+    font-size: 18px;
+  }
+
+  .sub-title {
+    font-size: 14px;
+  }
+
+  .status-wrapper {
+    padding: 15px 10px;
+  }
+
+  .status-tag {
+    font-size: 16px;
+    padding: 8px 10px;
+  }
+
+  .action-responsive {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .action-responsive button {
+    width: 100%;
+    min-height: 42px;
+    height: auto;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendarcard .ant-card-body {
+    padding: 0 !important;
+  }
+}
+

@@ -83,7 +83,7 @@
                         <nz-option nzValue="Nghỉ cả ngày" nzLabel="Nghỉ cả ngày">
                         </nz-option>
 
-                        <nz-option nzValue="Nghỉ dài ngày" nzLabel="Nghỉ dài ngày">
+                        <nz-option nzValue="Nghỉ nhiều ngày" nzLabel="Nghỉ nhiều ngày">
                         </nz-option>
                       </nz-option-group>
 
@@ -107,7 +107,7 @@
               </div>
 
               <div class="form-group">
-                <label>Người tiếp nhận(Quản lý trực tiếp)</label>
+                <label>Quản lý trực tiếp</label>
                 <nz-form-item>
                   <nz-form-control nzErrorTip="Chọn người tiếp nhận!">
                     <nz-select nzDisabled formControlName="pendingAsignee">
@@ -120,20 +120,19 @@
               </div>
             </div>
 
-
-
-            <div class="card">
-              <nz-calendar [nzFullscreen]="false" (nzSelectChange)="toggleDate($event)">
+            <nz-card class="card calendarcard" style="padding: 0px;" nzTitle="Chọn ngày nghỉ">
+              <nz-calendar class="calendarclass"  [nzFullscreen]="false" (nzSelectChange)="toggleDate($event)">
                 <ng-container *nzDateFullCell="let date">
-                  <div class="custom-date" [class.selected-date]="isSelected(date)">
+                  <div class="custom-date" [class.selected-date]="isSelected(date)"
+                    [class.disabled-date]="isDisabledDate(date)">
                     {{ date.getDate() }}
                   </div>
                 </ng-container>
               </nz-calendar>
-            </div>
+            </nz-card>
 
             <div class="row">
-              <div class="form-group">
+              <!-- <div class="form-group">
                 <label>Từ thời điểm</label>
                 <nz-form-item>
                   <nz-form-control nzErrorTip="Chọn từ ngày!">
@@ -158,11 +157,11 @@
                       nzFormat="dd/MM/yyyy HH:mm"></nz-date-picker>
                   </nz-form-control>
                 </nz-form-item>
-              </div>
+              </div> -->
 
-              <div class="form-group">
+              <div class="form-group" style="margin-top: 12px;">
                 <label>Số ngày nghỉ</label>
-                <nz-form-item>
+                <nz-form-item style="margin: 0px;">
                   <nz-form-control nzErrorTip="Tổng số ngày nghỉ!">
                     <input class="text-center" nz-input readonly formControlName="totalDay" />
                   </nz-form-control>
@@ -172,7 +171,7 @@
 
             <div class="form-group">
               <label>Lý do nghỉ</label>
-              <nz-form-item>
+              <nz-form-item style="margin: 0px;">
                 <nz-form-control nzErrorTip="Nhập lý do nghỉ!!">
                   <textarea nz-input formControlName="reason" rows="4"></textarea>
                 </nz-form-control>
@@ -218,46 +217,60 @@
   </div>
 </div>
 
-<nz-result *ngIf="isPhatHanh()" nzStatus="success">
-  <div nz-result-content style="background-color: white">
-    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center">
-      <p style="font-size: 22px; font-weight: 500">{{ leaveItem().messageNotice }}</p>
-      <p class="sub-title" style="font-size: 18px">
+<nz-result *ngIf="isPhatHanh()" nzStatus="success" class="leave-result">
+
+  <div nz-result-content class="result-content">
+
+    <div class="result-info">
+      <p class="result-title">
+        {{ leaveItem().messageNotice }}
+      </p>
+
+      <p class="sub-title">
         Mã đơn:
-        <span class="leave-code" style="color: #0087ff; font-weight: 600">{{
-          leaveItem().code
-          }}</span>.
+        <span class="leave-code">
+          {{ leaveItem().code }}
+        </span>.
         {{ leaveItem().message }}
       </p>
     </div>
-    <div class="status-wrapper" style="background-color: #f9f9f9">
+
+    <div class="status-wrapper">
       <div class="status-title">Trạng thái hiện tại</div>
 
-      <nz-tag style="font-size: 24px; padding: 10px 12px" nzColor="orange">
+      <nz-tag nzColor="orange" class="status-tag">
         <span nz-icon nzType="clock-circle"></span>
         {{ leaveItem().status }}
       </nz-tag>
     </div>
+
   </div>
 
-  <div nz-result-extra>
+  <div nz-result-extra class="action-responsive">
+
     <button (click)="OnViewDetail()" nz-button nzType="primary">
-      <nz-icon nzType="info-circle" nzTheme="outline" /> Xem chi tiết đơn
+      <nz-icon nzType="info-circle" nzTheme="outline" />
+      Xem chi tiết đơn
     </button>
 
     <button (click)="PhatHanhDon(leaveItem().code)" *ngIf="leaveItem().status == 'Đăng ký số'" nz-button
       nzType="primary">
-      <nz-icon nzType="send" nzTheme="outline" /> Phát hành đơn
+      <nz-icon nzType="send" nzTheme="outline" />
+      Phát hành đơn
     </button>
 
     <button (click)="onHandleGoTo('/home/danhsachphieu', 'Danh sách phiếu đăng ký')" nz-button>
-      <nz-icon nzType="unordered-list" nzTheme="outline" /> Danh sách đơn
+      <nz-icon nzType="unordered-list" nzTheme="outline" />
+      Danh sách đơn
     </button>
 
     <button (click)="onContinue()" nz-button>
-      <nz-icon nzType="arrow-right" nzTheme="outline" /> Tiếp tục đăng ký
+      <nz-icon nzType="arrow-right" nzTheme="outline" />
+      Tiếp tục đăng ký
     </button>
+
   </div>
+
 </nz-result>
 
 <nz-modal [(nzVisible)]="isVisible" nzWidth="" nzTitle="CHI TIẾT ĐƠN XIN NGHỈ PHÉP" (nzOnCancel)="handleCancel()"
@@ -343,7 +356,7 @@
             <p>{{ leaveItem().typeShift }}</p>
           </div>
 
-          <div>
+          <!-- <div>
             <label>Từ ngày</label>
             <p>{{ leaveItem().fromDate | date: 'dd/MM/yyyy' }}</p>
           </div>
@@ -351,7 +364,7 @@
           <div>
             <label>Đến ngày</label>
             <p>{{ leaveItem().toDate | date: 'dd/MM/yyyy' }}</p>
-          </div>
+          </div> -->
 
           <div>
             <label>Tổng số ngày</label>
@@ -364,6 +377,24 @@
           </div>
         </div>
       </nz-card>
+
+      <!-- Danh sách ngày nghỉ -->
+      <div class="leave-dates-section">
+        <div class="leave-dates-title">
+          <nz-icon nzType="calendar" nzTheme="outline"></nz-icon>
+          <span>Ngày đăng ký nghỉ</span>
+        </div>
+
+        <div class="leave-dates-list">
+          <span class="leave-date-tag" *ngFor="let date of getLeaveDates(leaveItem().dayLeaves)">
+            {{ date }}
+          </span>
+
+          <span class="empty-date" *ngIf="getLeaveDates(leaveItem().dayLeaves).length === 0">
+            Chưa có ngày nghỉ
+          </span>
+        </div>
+      </div>
 
       <!-- Lý do -->
       <nz-card nzTitle="Lý do nghỉ phép" class="mt-16">

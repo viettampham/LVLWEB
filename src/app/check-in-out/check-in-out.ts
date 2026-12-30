@@ -157,6 +157,8 @@ export class CheckInOut implements OnInit {
       next: (res) => {
         if (res.status == "SUCCESS") {
           this.message.create("success", res.message);
+          this.GetThongKeChamCong();
+          this.SearchData();
         } else {
           this.message.error("Đồng bộ dữ liệu thất bại");
         }

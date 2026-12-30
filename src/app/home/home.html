@@ -1,6 +1,6 @@
 <nz-layout>
-  <nz-sider nzTheme="dark" nzCollapsible="" [(nzCollapsed)]="isCollapsed" nzWidth="200px" nzBreakpoint="lg"
-    [nzCollapsedWidth]="0">
+  <nz-sider class="custom-sider" style="position: relative;" nzTheme="dark" nzCollapsible="" [(nzCollapsed)]="isCollapsed" nzWidth="200px"
+    nzBreakpoint="lg" [nzCollapsedWidth]="0">
     <div class="logo" (click)="onHandleGoTo('home', '')">
       <img style="width: 100%" src="/image/logo/logolienviet.png" alt="logo" />
     </div>
@@ -16,7 +16,7 @@
       <li *ngIf="
           CurrentUser?.RoleLevel == 1 ||
           CurrentUser?.RoleLevel == 2 ||
-          CurrentUser.PhongBan == 'Hành chính nhân sự'
+          (CurrentUser.PhongBan == 'Hành chính nhân sự' && CurrentUser?.RoleLevel == 3)
         " nz-submenu nzTitle="Quản lý hệ thống" nzIcon="partition">
         <ul>
           <li nz-menu-item (click)="onHandleGoTo('/home/quanlynhanvien', 'Quản lý hệ thống, Quản lý nhân viên')">
@@ -33,24 +33,6 @@
           </li>
         </ul>
       </li>
-      <!-- <li nz-submenu nzTitle="Nghỉ phép" nzIcon="partition">
-        <ul>
-          <li nz-menu-item (click)="onHandleGoTo('/home/dangkinghiphep', 'Nghỉ phép, Đăng ký nghỉ phép')">
-            Đăng ký nghỉ phép
-          </li>
-          <li nz-menu-item (click)="onHandleGoTo('/home/danhsachphieu', 'Nghỉ phép, Danh sách phiếu đăng ký')">
-            Danh sách phiếu
-          </li>
-          <li nz-menu-item *ngIf="CurrentUser?.RoleLevel <= 4"
-            (click)="onHandleGoTo('/home/pheduyetnghiphep', 'Nghỉ phép, Phê duyệt nghỉ phép')">
-            Phê duyệt nghỉ phép
-          </li>
-          <li nz-menu-item *ngIf="CurrentUser?.PhongBan == 'Hành chính nhân sự'"
-            (click)="onHandleGoTo('/home/tiepnhannghiphep', 'Nghỉ phép, Tiếp nhận nghỉ phép')">
-            Tiếp nhận nghỉ phép
-          </li>
-        </ul>
-      </li> -->
       <ng-template #nghiPhepTitle>
         <div class="menu-parent-title">
           <span>Nghỉ phép</span>
@@ -98,7 +80,7 @@
           </li>
         </ul>
       </li>
-      <li style="display: none;" nz-submenu nzTitle="Ăn trưa" nzIcon="heart">
+      <li nz-submenu nzTitle="Ăn trưa" nzIcon="heart">
         <ul>
           <li nz-menu-item (click)="onHandleGoTo('/home/regisforluch', 'Ăn trưa, Đăng ký huỷ ăn trưa')">
             Đăng ký huỷ ăn trưa
@@ -150,6 +132,11 @@
         <span>Tài liệu tra cứu</span>
       </li>
     </ul>
+
+    <div class="sider-logout" (click)="handleLogOut()">
+      <nz-icon nzType="logout" />
+      <span>Đăng xuất</span>
+    </div>
   </nz-sider>
   <nz-layout>
     <nz-header style="
@@ -179,7 +166,8 @@
             <div class="notification-list">
 
               @for (item of dataNotification(); track item.id) {
-              <div class="notification-item" [class.unread]="!item.isRead" (click)="handleMarkNotificationRead(item.id)">
+              <div class="notification-item" [class.unread]="!item.isRead"
+                (click)="handleMarkNotificationRead(item.id)">
                 <div class="notification-avatar">
                   <nz-icon nzType="file-text" nzTheme="outline" />
                 </div>
@@ -253,7 +241,7 @@
       <nz-breadcrumb>
         <nz-breadcrumb-item *ngFor="let item of breacums">{{ item }}</nz-breadcrumb-item>
       </nz-breadcrumb>
-      <div class="inner-content" style="overflow: auto; height: calc(100vh - 123px); padding: 18px !important">
+      <div class="inner-content" style="overflow: auto; height: calc(100vh - 123px);">
         <router-outlet></router-outlet>
       </div>
     </nz-content>

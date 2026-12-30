@@ -40,14 +40,32 @@
                 <span>{{ item.leaveType }}</span>
             </div>
 
-            <div class="row">
+            <div class="date">
+                <div class="date-label">
+                    <span nz-icon nzType="calendar" nzTheme="outline"></span>
+                    <span>Ngày đăng ký nghỉ:</span>
+                </div>
+
+                <div class="date-list">
+                    <span class="date-item" *ngFor="let date of getLeaveDates(item.dayLeaves).slice(0, 3)">
+                        {{ date }}
+                    </span>
+
+                    <span class="date-more" *ngIf="getLeaveDates(item.dayLeaves).length > 3" nz-tooltip
+                        [nzTooltipTitle]="getLeaveDates(item.dayLeaves).join(', ')" (click)="$event.stopPropagation()">
+                        +{{ getLeaveDates(item.dayLeaves).length - 3 }} ngày
+                    </span>
+                </div>
+            </div>
+
+            <!-- <div class="row">
                 <span class="label">Thời gian</span>
                 <span>
                     {{ item.fromDate | date:'dd/MM/yyyy' }}
                     -
                     {{ item.toDate | date:'dd/MM/yyyy' }}
                 </span>
-            </div>
+            </div> -->
 
             <div class="row">
                 <span class="label">Số ngày</span>
@@ -198,7 +216,7 @@
                             <p>{{ itemLeave().typeShift }}</p>
                         </div>
 
-                        <div>
+                        <!-- <div>
                             <label>Từ ngày</label>
                             <p>{{ itemLeave().fromDate | date:'dd/MM/yyyy' }}</p>
                         </div>
@@ -206,7 +224,7 @@
                         <div>
                             <label>Đến ngày</label>
                             <p>{{ itemLeave().toDate | date:'dd/MM/yyyy' }}</p>
-                        </div>
+                        </div> -->
 
                         <div>
                             <label>Tổng số ngày</label>
@@ -222,6 +240,24 @@
                             </p>
                         </div>
 
+                    </div>
+
+                    <!-- Danh sách ngày nghỉ -->
+                    <div class="leave-dates-section">
+                        <div class="leave-dates-title">
+                            <nz-icon nzType="calendar" nzTheme="outline"></nz-icon>
+                            <span>Ngày đăng ký nghỉ</span>
+                        </div>
+
+                        <div class="leave-dates-list">
+                            <span class="leave-date-tag" *ngFor="let date of getLeaveDates(itemLeave().dayLeaves)">
+                                {{ date }}
+                            </span>
+
+                            <span class="empty-date" *ngIf="getLeaveDates(itemLeave().dayLeaves).length === 0">
+                                Chưa có ngày nghỉ
+                            </span>
+                        </div>
                     </div>
 
                     <div class="mt-2">

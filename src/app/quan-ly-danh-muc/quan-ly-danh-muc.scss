@@ -17,3 +17,39 @@
 ::ng-deep .ant-table-wrapper {
   margin-top: 8px;
 }
+
+.department-form {
+  padding: 8px 4px;
+}
+
+.department-form nz-form-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.department-form nz-form-label {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.department-form nz-form-control {
+  display: block;
+  width: 100%;
+}
+
+.department-form input,
+.department-form textarea {
+  width: 100%;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.department-form input:focus,
+.department-form textarea:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}

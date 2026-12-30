@@ -29,8 +29,7 @@
                     <tr>
                         <th width="80px">STT</th>
                         <th>Tên phòng ban</th>
-                        <th>Mã phòng ban</th>
-                        <th>Ngày tạo</th>
+                        <th>Ghi chú</th>
                         <th width="120px">Thao tác</th>
                     </tr>
                 </thead>
@@ -39,15 +38,15 @@
                     <tr *ngFor="let item of listDepartment(); let i = index">
                         <td>{{ i + 1 }}</td>
                         <td>{{ item.departmentName }}</td>
-                        <td>{{ item.departmentCode }}</td>
-                        <td>{{ item.createDate | date:'dd/MM/yyyy' }}</td>
+                        <td>{{ item.note }}</td>
                         <td>
-                            <a (click)="edit(item)">
+                            <button nz-button nzType="primary" (click)="edit(item)">
                                 <nz-icon nzType="edit"></nz-icon>
-                            </a>
-                            <a nz-popconfirm nzPopconfirmTitle="Xóa phòng ban?" (nzOnConfirm)="delete(item.id)">
+                            </button>
+                            <button nz-button nzType="primary" nzDanger nz-popconfirm nzPopconfirmTitle="Xóa phòng ban?"
+                                (nzOnConfirm)="delete(item.id)">
                                 <nz-icon nzType="delete"></nz-icon>
-                            </a>
+                            </button>
                         </td>
                     </tr>
                 </tbody>
@@ -70,3 +69,28 @@
         Cấu hình
     </nz-tab>
 </nz-tabs>
+
+<nz-modal [(nzVisible)]="isVisible" [nzTitle]="titleModal" nzOkText="Lưu" nzCancelText="Hủy" [nzWidth]="480"
+    (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+    <ng-container *nzModalContent>
+        <form nz-form [formGroup]="DepartmentForm" nzLayout="vertical" class="department-form">
+            <!-- Tên phòng ban -->
+            <nz-form-item>
+                <nz-form-label nzRequired>Tên phòng ban</nz-form-label>
+                <nz-form-control nzErrorTip="Vui lòng nhập tên phòng ban">
+                    <input nz-input formControlName="departmentName" placeholder="Nhập tên phòng ban"
+                        style="width: 100%; height: 38px;" />
+                </nz-form-control>
+            </nz-form-item>
+
+            <!-- Ghi chú -->
+            <nz-form-item>
+                <nz-form-label>Ghi chú</nz-form-label>
+                <nz-form-control>
+                    <textarea nz-input formControlName="note" placeholder="Nhập ghi chú (nếu có)" rows="3"
+                        style="width: 100%; resize: none;"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-container>
+</nz-modal>

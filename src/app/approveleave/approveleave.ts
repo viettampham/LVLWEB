@@ -18,9 +18,10 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 
 @Component({
-  imports: [CommonModule, NzButtonModule, NzModalModule, NzSkeletonModule,
+  imports: [CommonModule, NzButtonModule, NzModalModule, NzSkeletonModule,NzTooltipModule,
     NzTagModule, NzCardModule, NzStepsModule, NzTimelineComponent,
     NzTimelineItemComponent, NzPopconfirmModule, NzPaginationModule, NzIconModule, NzFormModule, NzInputModule, ReactiveFormsModule],
   selector: 'app-approveleave',
@@ -211,6 +212,16 @@ export class Approveleave implements OnInit {
       }
     })
   }
+
+  getLeaveDates(dayLeaves: string | null): string[] {
+    if (!dayLeaves) return [];
+
+    return dayLeaves
+      .split(',')
+      .map(x => x.trim())
+      .filter(x => x !== '');
+  }
+
 
 
 }

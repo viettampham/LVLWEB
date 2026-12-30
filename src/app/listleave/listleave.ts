@@ -19,6 +19,7 @@ import { NzSkeletonModule } from 'ng-zorro-antd/skeleton';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { finalize } from 'rxjs';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 
 @Component({
   imports: [
@@ -38,6 +39,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
     NzStepsModule,
     NzSkeletonModule,
     NzModalModule,
+    NzTooltipModule
   ],
   selector: 'app-listleave',
   styleUrl: './listleave.scss',
@@ -119,6 +121,15 @@ export class Listleave implements OnInit {
     this.pageSize.set(pageSize);
     this.handleGetPaging();
   }
+  getLeaveDates(dayLeaves: string | null): string[] {
+    if (!dayLeaves) return [];
+
+    return dayLeaves
+      .split(',')
+      .map(x => x.trim())
+      .filter(x => x !== '');
+  }
+
   showDetail(code: string) {
     this.isVisible.set(true);
     this.isLoading.set(true);
@@ -164,7 +175,11 @@ export class Listleave implements OnInit {
   }
 
   PhatHanhDon(code: string) {
-    this.api.PhatHanhDon(code).subscribe({
+    var req = {
+      codeLeave: code,
+      codeUserPhatHanh: this.CurentUser.CodeUser,
+    }
+    this.api.PhatHanhDon(req).subscribe({
       next: (res) => {
         this.message.create(res.status.toLowerCase(), res.message);
         this.itemLeave.set(res.data);

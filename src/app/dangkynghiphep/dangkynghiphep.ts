@@ -58,12 +58,12 @@ export class Dangkynghiphep implements OnInit {
     this.FormRegisLeave = this.fb.group({
       leaveType: ['', Validators.required],
       typeShift: ['', Validators.required],
-      fromDate: [today, Validators.required],
-      toDate: [today, Validators.required],
+      // fromDate: [today, Validators.required],
+      // toDate: [today, Validators.required],
       totalDay: [0, Validators.required],
       reason: ['', Validators.required],
       pendingAsignee: ['', Validators.required],
-      assigneeCode: [''],
+      assigneeCode: ['']
     })
     this.FormLeave = this.fb.group({
       leaveType: ['', Validators.required],
@@ -80,38 +80,43 @@ export class Dangkynghiphep implements OnInit {
     if (user) {
       this.CurrentUser = user;
       this.FormRegisLeave.patchValue({
-        pendingAsignee: this.CurrentUser.DirectManagerCode
+        pendingAsignee: this.CurrentUser.DirectManagerCode,
+        totalDay: 0
       })
       this.GetLeaveType();
     } else {
       this.router.navigate(['']);
     }
 
-    this.calculateDays();
+    // this.calculateDays();
 
-    this.FormRegisLeave.get('fromDate')?.valueChanges.subscribe((fromDate) => {
-      const toDate = this.FormRegisLeave.get('toDate')?.value;
-      if (fromDate && toDate) {
-        const from = new Date(fromDate);
-        const to = new Date(toDate);
-        // Nếu từ ngày mới > đến ngày cũ thì clear đến ngày
-        if (from > to) {
-          this.FormRegisLeave.patchValue({
-            toDate: from,
-          });
-        }
-      }
-      this.calculateDays();
-    });
+    // this.FormRegisLeave.get('fromDate')?.valueChanges.subscribe((fromDate) => {
+    //   const toDate = this.FormRegisLeave.get('toDate')?.value;
+    //   if (fromDate && toDate) {
+    //     const from = new Date(fromDate);
+    //     const to = new Date(toDate);
+    //     // Nếu từ ngày mới > đến ngày cũ thì clear đến ngày
+    //     if (from > to) {
+    //       this.FormRegisLeave.patchValue({
+    //         toDate: from,
+    //       });
+    //     }
+    //   }
+    //   this.calculateDays();
+    // });
 
-    this.FormRegisLeave.get('toDate')?.valueChanges.subscribe(() => {
-      this.calculateDays();
-    });
+    // this.FormRegisLeave.get('toDate')?.valueChanges.subscribe(() => {
+    //   this.calculateDays();
+    // });
 
 
     this.FormRegisLeave.get('typeShift')?.valueChanges.subscribe(value => {
-      this.onShiftChange(value);
+      this.selectedDates = [];
+      this.FormRegisLeave.patchValue({
+        totalDay: 0
+      })
     });
+
     this.GetInforLeaveUser();
     this.GetAsignee();
     this.GetpendingAsignee();
@@ -125,6 +130,15 @@ export class Dangkynghiphep implements OnInit {
         this.message.create("error", err.message);
       }
     })
+  }
+
+  getLeaveDates(dayLeaves: string | null): string[] {
+    if (!dayLeaves) return [];
+
+    return dayLeaves
+      .split(',')
+      .map(x => x.trim())
+      .filter(x => x !== '');
   }
 
   handleGetLeaveItem(code: string) {
@@ -158,13 +172,13 @@ export class Dangkynghiphep implements OnInit {
   }
 
   resetForm() {
-    var today = new Date;
+    // var today = new Date;
     this.FormRegisLeave.patchValue({
       leaveType: "",
       typeShift: "",
-      fromDate: today,
-      toDate: today,
-      totalDay: 1,
+      // fromDate: today,
+      // toDate: today,
+      totalDay: 0,
       reason: "",
     });
   }
@@ -241,6 +255,10 @@ export class Dangkynghiphep implements OnInit {
 
 
   handleRegisleave(index: number) {
+    if(this.selectedDates.length == 0){
+      this.message.create("warning","Chưa chọn ngày nghỉ");
+      return;
+    }
     if (this.FormRegisLeave.valid) {
       this.loadings.update(loadings =>
         loadings.map((item, i) => i === index)
@@ -251,13 +269,21 @@ export class Dangkynghiphep implements OnInit {
         fullName: this.CurrentUser.Fullname,
         leaveType: this.FormRegisLeave.get('leaveType')?.value,
         typeShift: this.FormRegisLeave.get('typeShift')?.value,
-        fromDate: this.FormRegisLeave.get('fromDate')?.value,
-        toDate: this.FormRegisLeave.get('toDate')?.value,
         totalDay: this.FormRegisLeave.get('totalDay')?.value,
         reason: this.FormRegisLeave.get('reason')?.value,
         status: index === 0 ? "Đăng ký số" : "Phát hành",
         pendingAsigneeCode: this.FormRegisLeave.get('pendingAsignee')?.value,
-        assigneeCode: this.FormRegisLeave.get('assigneeCode')?.value
+        assigneeCode: this.FormRegisLeave.get('assigneeCode')?.value,
+        dayLeaves: this.selectedDates
+          .map(date => {
+            const d = new Date(date);
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const year = d.getFullYear();
+
+            return `${day}/${month}/${year}`;
+          })
+          .join(',')
       }
       this.api.RegisLeave(request).pipe(finalize(() => {
         this.loadings.update(loadings =>
@@ -362,21 +388,56 @@ export class Dangkynghiphep implements OnInit {
   selectedDates: Date[] = [];
 
   toggleDate(date: Date): void {
+    if (this.FormRegisLeave.controls["typeShift"].value == "") {
+      this.message.create("warning", "vui lòng chọn hình thức nghỉ");
+      return;
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const selectedDate = new Date(date);
+    selectedDate.setHours(0, 0, 0, 0);
+
+    // Không cho chọn hôm nay và các ngày đã qua
+    if (selectedDate <= today) {
+      return;
+    }
+
     const index = this.selectedDates.findIndex(
       d => this.isSameDay(d, date)
     );
 
     if (index >= 0) {
-      // Đã chọn thì bỏ chọn
       this.selectedDates.splice(index, 1);
     } else {
-      // Chưa chọn thì thêm vào
+      if (this.FormRegisLeave.controls["typeShift"].value != "Nghỉ nhiều ngày" && this.selectedDates.length >= 1) {
+        this.selectedDates = [];
+      }
       this.selectedDates.push(date);
     }
 
     this.selectedDates = [...this.selectedDates];
 
-    console.log('Danh sách ngày:', this.selectedDates);
+    if (this.FormRegisLeave.controls["typeShift"].value == "Nghỉ buổi sáng" ||
+      this.FormRegisLeave.controls["typeShift"].value == "Nghỉ buổi chiều" ||
+      this.FormRegisLeave.controls["typeShift"].value == "Nghỉ nửa ca"
+    ) {
+      this.FormRegisLeave.patchValue({
+        totalDay: 0.5
+      })
+    } else {
+      this.FormRegisLeave.patchValue({
+        totalDay: this.selectedDates.length
+      })
+    }
+  }
+
+  isDisabledDate(date: Date): boolean {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return date <= today;
   }
 
   isSelected(date: Date): boolean {

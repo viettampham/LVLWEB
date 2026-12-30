@@ -1,6 +1,6 @@
 .receive-leave-page {
   padding: 24px;
-  background: #f5f7fb;
+  background: #ffffff;
 }
 
 .page-header {
@@ -38,7 +38,7 @@
   justify-content: space-between;
   align-items: center;
 
-  box-shadow: 0 4px 20px rgba(0,0,0,.04);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
 
   transition: all .25s ease;
 
@@ -76,6 +76,7 @@
 .rejected {
   border-left: 4px solid #ff4d4f;
 }
+
 .status-tabs {
   display: flex;
   gap: 12px;
@@ -127,11 +128,9 @@
 }
 
 .tab.active {
-  background: linear-gradient(
-    135deg,
-    #1677ff,
-    #4096ff
-  );
+  background: linear-gradient(135deg,
+      #1677ff,
+      #4096ff);
 
   border-color: #1677ff;
 
@@ -142,7 +141,7 @@
   }
 
   .count {
-    background: rgba(255,255,255,.2);
+    background: rgba(255, 255, 255, .2);
     color: #fff;
   }
 }
@@ -152,7 +151,7 @@
   background: white;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 4px 20px rgba(0,0,0,.04);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .04);
 }
 
 .filter-card {
@@ -240,4 +239,799 @@
 
 .mt-16 {
   margin-top: 16px;
+}
+
+.date {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  margin-bottom: 10px;
+}
+
+.date-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #64748b;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+.date-label span[nz-icon] {
+  color: #1677ff;
+  font-size: 15px;
+}
+
+.date-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.date-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.date-more {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.date-more:hover {
+  background: #e2e8f0;
+}
+
+/* Responsive mobile */
+@media (max-width: 576px) {
+  .date {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .date-label {
+    padding-top: 0;
+  }
+
+  .date-list {
+    gap: 5px;
+  }
+
+  .date-item,
+  .date-more {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+}
+
+.leave-dates-section {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.leave-dates-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.leave-dates-title nz-icon {
+  color: #1677ff;
+  font-size: 16px;
+}
+
+.leave-dates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leave-date-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.empty-date {
+  color: #94a3b8;
+  font-size: 13px;
+  font-style: italic;
+}
+
+@media (max-width: 576px) {
+  .leave-dates-section {
+    padding: 12px;
+  }
+
+  .leave-dates-list {
+    gap: 6px;
+  }
+
+  .leave-date-tag {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+.status-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.status-tabs .tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  //background: #fff;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.status-tabs .tab:hover {
+  border-color: #91caff;
+}
+
+.status-tabs .tab.active {
+  //background: #e6f4ff;
+  border-color: #1677ff;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.status-tabs .title {
+  font-size: 14px;
+}
+
+.status-tabs .count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-tabs .tab.active .count {
+  background: #1677ff;
+  color: white;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .status-tabs {
+    gap: 8px;
+  }
+
+  .status-tabs .tab {
+    flex: 1;
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .status-tabs .title {
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .status-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .status-tabs .tab {
+    min-width: 0;
+    padding: 8px 4px;
+    gap: 4px;
+    flex-direction: column;
+    border-radius: 6px;
+  }
+
+  .status-tabs .title {
+    font-size: 11px;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .status-tabs .count {
+    min-width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+}
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+
+.table-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.table-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 18px;
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+.desktop-view {
+  display: block;
+}
+
+.mobile-view {
+  display: none;
+}
+
+.employee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.employee-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+}
+
+.employee-info {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-top: 3px;
+}
+
+.desktop-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .table-card {
+    padding: 0px;
+    background: #f5f7fa;
+    border-radius: 8px;
+  }
+
+  .table-title {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .desktop-view {
+    display: none;
+  }
+
+  .mobile-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* CARD */
+
+  .leave-card {
+    background: #fff;
+    border: 1px solid #edf0f3;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  /* HEADER */
+
+  .leave-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .employee {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .employee-detail {
+    min-width: 0;
+  }
+
+  .employee-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .employee-info {
+    font-size: 12px;
+    color: #8c8c8c;
+  }
+
+  .leave-card-header nz-tag {
+    margin: 0;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  /* MÃ ĐƠN */
+
+  .leave-code {
+    margin-top: 12px;
+    padding: 8px 10px;
+    background: #f5f8ff;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  .leave-code strong {
+    color: #1677ff;
+  }
+
+  /* BODY */
+
+  .leave-card-body {
+    padding: 12px 0;
+  }
+
+  .leave-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+
+  .leave-info-row>span {
+    color: #8c8c8c;
+    flex-shrink: 0;
+  }
+
+  .leave-info-row strong {
+    color: #262626;
+    font-weight: 500;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .leave-days {
+    color: #1677ff !important;
+    font-weight: 600 !important;
+  }
+
+  /* ACTIONS */
+
+  .leave-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .leave-card-actions button {
+    width: 100%;
+    height: 36px;
+    font-size: 12px;
+    padding: 0 6px;
+    white-space: normal;
+  }
+
+  /* PAGINATION */
+
+  .pagination-container {
+    justify-content: center;
+    margin-top: 18px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 375px) {
+
+  .table-card {
+    padding: 8px;
+  }
+
+  .leave-card {
+    padding: 12px;
+  }
+
+  .leave-card-header {
+    flex-wrap: wrap;
+  }
+
+  .leave-info-row {
+    font-size: 12px;
+  }
+
+  .leave-card-actions button {
+    font-size: 11px;
+  }
+}
+
+/* ==============================
+   MODAL CONTENT
+============================== */
+
+.content-detail {
+  max-height: calc(100dvh - 180px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.leave-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.leave-header-info {
+  min-width: 0;
+}
+
+.leave-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1677ff;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.leave-date {
+  font-size: 13px;
+  color: #8c8c8c;
+}
+
+.leave-status {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 55%;
+}
+
+.leave-status nz-tag {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   GRID INFORMATION
+============================== */
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.detail-grid>div {
+  min-width: 0;
+}
+
+.detail-grid label,
+.mt-2>label {
+  display: block;
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-bottom: 5px;
+}
+
+.detail-grid p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #262626;
+  overflow-wrap: anywhere;
+}
+
+.total-day {
+  color: #1677ff !important;
+  font-weight: 600 !important;
+}
+
+/* ==============================
+   LEAVE DATES
+============================== */
+
+.leave-dates-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.leave-dates-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.leave-dates-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.leave-date-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #e6f4ff;
+  border: 1px solid #91caff;
+  border-radius: 6px;
+  color: #1677ff;
+  font-size: 12px;
+}
+
+/* ==============================
+   REASON
+============================== */
+
+.reason-box {
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 992px) {
+  .detail-grid {
+    gap: 14px;
+  }
+
+  .leave-header h2 {
+    font-size: 20px;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+  .content-detail {
+    max-height: calc(100dvh - 135px);
+    padding: 0;
+  }
+
+  /* HEADER */
+
+  .leave-header {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .leave-header h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+  }
+
+  .leave-date {
+    font-size: 12px;
+  }
+
+  .leave-status {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .leave-status nz-tag {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+
+  /* GRID */
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .detail-grid label {
+    font-size: 12px;
+  }
+
+  .detail-grid p {
+    font-size: 13px;
+  }
+
+  /* CARDS */
+
+  .content-detail nz-card {
+    display: block;
+    margin-top: 12px;
+  }
+
+  /* LEAVE DATES */
+
+  .leave-dates-section {
+    margin-top: 16px;
+  }
+
+  .leave-date-tag {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  /* REASON */
+
+  .reason-box {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* TIMELINE */
+
+  .content-detail nz-timeline {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==============================
+   MODAL NG-ZORRO OVERRIDES
+============================== */
+
+/*
+  nz-modal được render bên ngoài DOM component,
+  nên đặt phần này trong styles.scss toàn cục.
+*/
+
+@media (max-width: 768px) {
+
+  .leave-detail-modal .ant-modal {
+    width: calc(100% - 16px) !important;
+    max-width: 100%;
+    margin: 8px auto;
+    padding-bottom: 0;
+    top: 0 !important;
+  }
+
+  .leave-detail-modal .ant-modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .leave-detail-modal .ant-modal-header {
+    padding: 14px 16px;
+  }
+
+  .leave-detail-modal .ant-modal-title {
+    font-size: 14px;
+    padding-right: 20px;
+  }
+
+  .leave-detail-modal .ant-modal-body {
+    padding: 12px;
+  }
+
+  .leave-detail-modal .ant-modal-footer {
+    padding: 10px 16px;
+    margin: 0;
+    border-top: 1px solid #f0f0f0;
+    background: #fff;
+  }
+
+  .leave-detail-modal .ant-card-body {
+    padding: 12px;
+  }
+
+  .leave-detail-modal .ant-card-head {
+    min-height: 42px;
+    padding: 0 12px;
+  }
+
+  .leave-detail-modal .ant-card-head-title {
+    font-size: 13px;
+    padding: 10px 0;
+  }
 }

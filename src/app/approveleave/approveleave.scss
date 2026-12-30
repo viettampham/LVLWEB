@@ -194,3 +194,149 @@
     }
   }
 }
+
+.date {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.date-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #64748b;
+    white-space: nowrap;
+    padding-top: 4px;
+}
+
+.date-label span[nz-icon] {
+    color: #1677ff;
+    font-size: 15px;
+}
+
+.date-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.date-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.date-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.date-more:hover {
+    background: #e2e8f0;
+}
+
+/* Responsive mobile */
+@media (max-width: 576px) {
+    .date {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .date-label {
+        padding-top: 0;
+    }
+
+    .date-list {
+        gap: 5px;
+    }
+
+    .date-item,
+    .date-more {
+        font-size: 11px;
+        padding: 3px 7px;
+    }
+}
+
+.leave-dates-section {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.leave-dates-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.leave-dates-title nz-icon {
+    color: #1677ff;
+    font-size: 16px;
+}
+
+.leave-dates-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.leave-date-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.empty-date {
+    color: #94a3b8;
+    font-size: 13px;
+    font-style: italic;
+}
+
+@media (max-width: 576px) {
+    .leave-dates-section {
+        padding: 12px;
+    }
+
+    .leave-dates-list {
+        gap: 6px;
+    }
+
+    .leave-date-tag {
+        padding: 5px 9px;
+        font-size: 12px;
+    }
+}

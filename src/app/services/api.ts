@@ -385,4 +385,20 @@ export class Api {
   MarkNotificationRead=(id: number)=>{
     return this.httpClient.get<any>(`${environment.api_domain}/api/LeaveRequest/mark-notification-reader?id=${id}`);
   }
+
+  GetDepartment=()=>{
+    return this.httpClient.get<any>(`${environment.api_domain}/api/Category/get-all-department`);
+  }
+
+  CreateDepartment=(req:any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Category/create-department`, req);
+  }
+
+  EditDepartment=(req:any)=>{
+    return this.httpClient.post<any>(`${environment.api_domain}/api/Category/edit-department`, req);
+  }
+
+  DeleteDepartment=(id:number)=>{
+    return this.httpClient.delete<any>(`${environment.api_domain}/api/Category/delete-department?id=${id}`);
+  }
 }

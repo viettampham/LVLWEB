@@ -106,39 +106,7 @@
 
   <!-- Table -->
 
-  <nz-card>
-    <!-- <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()" style="height: 440px; overflow: auto;">
-      <thead>
-        <tr>
-          <th>STT</th>
-          <th>EmployeeCode</th>
-          <th>Họ tên</th>
-          <th>Xác thực</th>
-          <th>Thời gian</th>
-          <th>Loại</th>
-          <th>Máy</th>
-          <th>WorkCode</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr *ngFor="let item of listData(); index as index">
-          <td>{{ (pageIndex() - 1) * pageSize() + index + 1 }}</td>
-          <td>{{ item.employeeCode }}</td>
-          <td>{{ item.fullName }}</td>
-          <td>
-            <nz-tag *ngIf="item.verifyMode == '1'" nzColor="green"> Vân tay </nz-tag>
-            <nz-tag *ngIf="item.verifyMode == '2'" nzColor="blue"> Thẻ từ </nz-tag>
-          </td>
-          <td>{{ item.checkTime | date:'dd/MM/yyyy HH:mm:ss' }}</td>
-          <td>{{ item.inOutMode }}</td>
-          <td>{{ item.machineNumber }}</td>
-          <td>{{ item.workCode }}</td>
-        </tr>
-      </tbody>
-    </nz-table> -->
-
-    <!-- GIAO DIỆN LAPTOP -->
+  <nz-card class="list-item">
     <div *ngIf="!isMobile" class="desktop-view">
       <nz-table nzBordered [nzFrontPagination]="false" [nzData]="listData()" class="attendance-table">
         <thead>

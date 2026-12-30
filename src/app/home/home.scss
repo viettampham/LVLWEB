@@ -204,4 +204,50 @@ nz-footer {
   .notification-item {
     padding: 12px;
   }
+
+  .inner-content {
+    padding: 0px !important;
+  }
+}
+
+.custom-sider {
+  height: 100vh;
+  position: relative;
+}
+
+.custom-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.custom-sider .sider-menu {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.custom-sider .sider-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px 24px;
+  color: #fff;
+  background: #001529;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+}
+
+.custom-sider .sider-logout:hover {
+  color: #ff4d4f;
+}
+
+.custom-sider .sider-logout nz-icon {
+  font-size: 18px;
 }
